@@ -1,6 +1,6 @@
 # Module 05: Expenses
 
-Run on 2026-12-22 18:28:14 · Result: **ALL PASSED**
+Run on 2026-12-22 19:08:52 · Result: **ALL PASSED**
 
 | Type | Executed | Passed | Failed |
 |---|---:|---:|---:|
@@ -21,7 +21,7 @@ Each test runs against the real application on a fresh copy of the sample data.
 
 **Expected result:** All invalid entries refused (400). Valid entries saved with payee, mode and number. Seeded security salary has a UTR; every cash expense has a cash memo number.
 
-**Actual result:** ✅ PASS (85 ms)
+**Actual result:** ✅ PASS (79 ms)
 
 *Test file: `test/app.test.js`*
 

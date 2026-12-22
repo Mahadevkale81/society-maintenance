@@ -12,7 +12,7 @@ const path = require('node:path');
 const { createApp } = require('../src/app');
 const { openDb } = require('../src/db');
 const { seed } = require('../src/seed');
-const { TEST_PASSWORDS } = require('../test/support/passwords');
+const { TEST_PASSWORDS, TEST_SECRET_KEY } = require('../test/support/passwords');
 const MODULES = require('../test/support/modules');
 
 const args = process.argv.slice(2);
@@ -322,7 +322,7 @@ async function runChecks() {
   const db = openDb(dbFile);
   seed(db, TEST_PASSWORDS);
   db.close();
-  const server = createApp({ dbFile });
+  const server = createApp({ dbFile, secretKey: TEST_SECRET_KEY });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   BASE = `http://127.0.0.1:${server.address().port}`;
   // The automatic reminder run that normally happens on start-up.

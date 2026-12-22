@@ -10,6 +10,7 @@ const auth = require('./auth');
 const finance = require('./finance');
 const { receiptNo, receiptPdf } = require('./receipt');
 const { sendMail, mailConfig, EMAIL_RE } = require('./mailer');
+const secrets = require('./secrets');
 const {
   HttpError, fromCents, today, isPeriod, isDate, monthsBetween, text, amount,
 } = require('./util');
@@ -113,8 +114,30 @@ function publicSettings(s) {
   return { society_name: s.society_name, society_address: s.society_address, currency_symbol: s.currency_symbol };
 }
 
-function createApp({ dbFile }) {
+// secretKey: 32-byte key (Buffer or base64) that encrypts the SMTP password in the database;
+// defaults to SETTINGS_ENCRYPTION_KEY from the environment.
+function createApp({ dbFile, secretKey = process.env[secrets.KEY_ENV] }) {
+  if (!secretKey) throw new Error(`${secrets.KEY_ENV} is not set (server.js creates it in Backend/.env)`);
+  const key = Buffer.isBuffer(secretKey) ? secretKey : secrets.parseKey(secretKey);
   const db = openDb(dbFile);
+
+  // Encrypt an email password that an older version saved as plain text.
+  const storedSmtp = getSettings(db).smtp_password;
+  if (storedSmtp && !secrets.isEncrypted(storedSmtp)) {
+    db.prepare("UPDATE settings SET value = ? WHERE key = 'smtp_password'").run(secrets.encryptSecret(storedSmtp, key));
+  }
+
+  // Settings with the email password decrypted, for sending mail only. Never sent to the browser.
+  let warnedUnreadable = false;
+  function mailSettings() {
+    const s = getSettings(db);
+    const plain = secrets.decryptSecret(s.smtp_password, key);
+    if (plain === null && !warnedUnreadable) {
+      warnedUnreadable = true;
+      console.warn(`The saved email password cannot be decrypted with the current ${secrets.KEY_ENV}. Enter it again in Site Settings.`);
+    }
+    return { ...s, smtp_password: plain || '' };
+  }
   const routes = [];
   const route = (method, pattern, roles, handler) => {
     const re = new RegExp(`^${pattern.replace(/:(\w+)/g, '(?<$1>\\d+)')}$`);
@@ -136,7 +159,7 @@ function createApp({ dbFile }) {
 
   route('POST', '/api/password-reset/request', null, async ({ body }) => {
     const username = text(body, 'username', { required: true, max: 64, label: 'Username' });
-    const settings = getSettings(db);
+    const settings = mailSettings();
     const cfg = mailConfig(settings);
     if (!cfg) {
       return {
@@ -293,16 +316,17 @@ function createApp({ dbFile }) {
   });
 
   // ---------- Admin: site configuration ----------
-  // The email password is never sent back to the browser.
+  // The email password is never sent back to the browser (it is stored encrypted).
+  // A password that cannot be decrypted (key changed) counts as not set, so Admin enters it again.
   function adminSettings() {
     const s = getSettings(db);
-    return { ...s, smtp_password: '', smtp_password_set: !!s.smtp_password };
+    return { ...s, smtp_password: '', smtp_password_set: !!secrets.decryptSecret(s.smtp_password, key) };
   }
 
   route('GET', '/api/settings', ADMIN, () => ({ settings: adminSettings() }));
 
   route('POST', '/api/settings/test-email', ADMIN, async ({ body, user }) => {
-    const cfg = mailConfig(getSettings(db));
+    const cfg = mailConfig(mailSettings());
     if (!cfg) throw new HttpError(400, 'Save the email server and sender address first');
     const to = text(body, 'to', { max: 100, label: 'Test email address' }) || user.email;
     if (!to || !EMAIL_RE.test(to)) throw new HttpError(400, 'Enter a valid email address to send the test to');
@@ -346,7 +370,7 @@ function createApp({ dbFile }) {
     next.smtp_user = text(body, 'smtp_user', { max: 200, label: 'Email username' });
     if (typeof body.smtp_password === 'string' && body.smtp_password !== '') {
       if (body.smtp_password.length > 200) throw new HttpError(400, 'Email password is too long');
-      next.smtp_password = body.smtp_password;
+      next.smtp_password = secrets.encryptSecret(body.smtp_password, key);
     }
     next.smtp_from = text(body, 'smtp_from', { max: 100, label: 'Sender email' });
     if (next.smtp_from && !EMAIL_RE.test(next.smtp_from)) throw new HttpError(400, 'Sender email is not valid');
@@ -565,7 +589,7 @@ function createApp({ dbFile }) {
     const setStatus = (v) => {
       try { db.prepare('UPDATE payment_submissions SET notify_status = ? WHERE id = ?').run(v.slice(0, 300), submissionId); } catch { /* app closing */ }
     };
-    const s = getSettings(db);
+    const s = mailSettings();
     const cfg = mailConfig(s);
     if (!cfg) return setStatus('Email not set up');
     const sub = submissionRows('WHERE s.id = ?', [submissionId])[0];

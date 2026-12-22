@@ -1,6 +1,6 @@
 # Module 01: Login & Access Control
 
-Run on 2026-12-22 18:28:14 · Result: **ALL PASSED**
+Run on 2026-12-22 19:08:52 · Result: **ALL PASSED**
 
 | Type | Executed | Passed | Failed |
 |---|---:|---:|---:|
@@ -20,7 +20,7 @@ Each test runs against the real application on a fresh copy of the sample data.
 
 **Expected result:** Wrong password is refused (401). Each correct login returns the right role and never returns the password hash.
 
-**Actual result:** ✅ PASS (480 ms)
+**Actual result:** ✅ PASS (494 ms)
 
 *Test file: `test/app.test.js`*
 
@@ -32,7 +32,7 @@ Each test runs against the real application on a fresh copy of the sample data.
 
 **Expected result:** All are refused with 401 (Please log in).
 
-**Actual result:** ✅ PASS (13 ms)
+**Actual result:** ✅ PASS (15 ms)
 
 *Test file: `test/app.test.js`*
 
@@ -46,7 +46,7 @@ Each test runs against the real application on a fresh copy of the sample data.
 
 **Expected result:** Admin: users and settings only. Chairman/Secretary: finance only, not users or settings. Member: own data and reports only (403 elsewhere).
 
-**Actual result:** ✅ PASS (357 ms)
+**Actual result:** ✅ PASS (429 ms)
 
 *Test file: `test/app.test.js`*
 
@@ -60,7 +60,7 @@ Each test runs against the real application on a fresh copy of the sample data.
 
 **Expected result:** Page and script load (200). Files outside the web folder are not served (404). Non-JSON form post is refused (415).
 
-**Actual result:** ✅ PASS (15 ms)
+**Actual result:** ✅ PASS (14 ms)
 
 *Test file: `test/app.test.js`*
 
@@ -75,7 +75,7 @@ Each test runs against the real application on a fresh copy of the sample data.
 
 **Expected result:** Password changes require the current password and a 6-128 character replacement. Existing data is untouched.
 
-**Actual result:** ✅ PASS (699 ms)
+**Actual result:** ✅ PASS (728 ms)
 
 *Test file: `test/app.test.js`*
 
@@ -89,7 +89,7 @@ Each test runs against the real application on a fresh copy of the sample data.
 
 **Expected result:** Requests do not disclose account existence. Codes expire, allow five attempts and are single-use; resetting a password ends all account sessions.
 
-**Actual result:** ✅ PASS (512 ms)
+**Actual result:** ✅ PASS (538 ms)
 
 *Test file: `test/app.test.js`*
 

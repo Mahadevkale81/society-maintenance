@@ -8,7 +8,7 @@ const path = require('node:path');
 const { createApp } = require('../src/app');
 const { openDb } = require('../src/db');
 const { seed } = require('../src/seed');
-const { TEST_PASSWORDS } = require('./support/passwords');
+const { TEST_PASSWORDS, TEST_SECRET_KEY } = require('./support/passwords');
 const { addMonths, currentPeriod } = require('../src/util');
 const { tc } = require('./support/testcase');
 
@@ -22,7 +22,7 @@ before(async () => {
   const db = openDb(dbFile);
   seed(db, TEST_PASSWORDS);
   db.close();
-  server = createApp({ dbFile });
+  server = createApp({ dbFile, secretKey: TEST_SECRET_KEY });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   base = `http://127.0.0.1:${server.address().port}`;
 });

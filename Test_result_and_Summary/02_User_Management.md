@@ -1,6 +1,6 @@
 # Module 02: User Management
 
-Run on 2026-12-22 18:28:14 · Result: **ALL PASSED**
+Run on 2026-12-22 19:08:52 · Result: **ALL PASSED**
 
 | Type | Executed | Passed | Failed |
 |---|---:|---:|---:|
@@ -22,7 +22,7 @@ Each test runs against the real application on a fresh copy of the sample data.
 
 **Expected result:** User created and can log in. Duplicates/invalid refused. Password reset logs out old sessions and new password works. Deactivated user cannot log in. Admin cannot lock themself out.
 
-**Actual result:** ✅ PASS (251 ms)
+**Actual result:** ✅ PASS (252 ms)
 
 *Test file: `test/app.test.js`*
 
@@ -36,7 +36,7 @@ Each test runs against the real application on a fresh copy of the sample data.
 
 **Expected result:** a101 is monthly and a104 is 6-monthly in sample data. "yearly" is refused (400). Changes are saved.
 
-**Actual result:** ✅ PASS (87 ms)
+**Actual result:** ✅ PASS (98 ms)
 
 *Test file: `test/features.test.js`*
 

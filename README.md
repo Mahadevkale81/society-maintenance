@@ -97,7 +97,11 @@ While a payment is waiting for verification, that bill is left out of the defaul
    Password for that same Google account.
 3. Make sure the Secretary's email address is filled in on the Users page.
 
-The email password is stored in the local database file (`Backend\data\society.db`) and is never shown on screen.
+The email password is stored **encrypted** (AES-256-GCM) in the local database file
+(`Backend\data\society.db`) and is never shown on screen. The encryption key is
+`SETTINGS_ENCRYPTION_KEY` in `Backend\.env`, created automatically the first time you run `npm start`;
+it is never committed. Back up `Backend\.env` together with the database: if the key is lost, enter
+the email password again in Site Settings. Login passwords are stored as one-way salted hashes.
 
 ## Receipts
 

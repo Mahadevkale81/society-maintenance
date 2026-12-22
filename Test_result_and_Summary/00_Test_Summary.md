@@ -4,8 +4,8 @@
 
 | | |
 |---|---|
-| Run started | 2026-12-22 18:28:14 |
-| Run finished | 2026-12-22 18:28:40 |
+| Run started | 2026-12-22 19:08:52 |
+| Run finished | 2026-12-22 19:09:19 |
 | Node.js | v25.9.0 |
 | Operating system | Windows_NT 10.0.26300 |
 | Browser for browser checks | msedge.exe |
@@ -15,9 +15,9 @@
 
 | Type | Executed | Passed | Failed |
 |---|---:|---:|---:|
-| Automated test cases | 34 | 34 | 0 |
+| Automated test cases | 35 | 35 | 0 |
 | Browser checks | 83 | 83 | 0 |
-| **Total** | **117** | **117** | **0** |
+| **Total** | **118** | **118** | **0** |
 
 ## Results by module
 
@@ -25,7 +25,7 @@
 |---|---|---:|---:|---|---|
 | 01 | Login & Access Control | 6/6 | 10/10 | ✅ PASS | [01_Login_and_Access_Control.md](01_Login_and_Access_Control.md) |
 | 02 | User Management | 2/2 | 4/4 | ✅ PASS | [02_User_Management.md](02_User_Management.md) |
-| 03 | Site Settings | 3/3 | 4/4 | ✅ PASS | [03_Site_Settings.md](03_Site_Settings.md) |
+| 03 | Site Settings | 4/4 | 4/4 | ✅ PASS | [03_Site_Settings.md](03_Site_Settings.md) |
 | 04 | Maintenance Bills & Payments | 4/4 | 15/15 | ✅ PASS | [04_Maintenance_Bills_and_Payments.md](04_Maintenance_Bills_and_Payments.md) |
 | 05 | Expenses | 1/1 | 6/6 | ✅ PASS | [05_Expenses.md](05_Expenses.md) |
 | 06 | Financial Health & Published Reports | 2/2 | 13/13 | ✅ PASS | [06_Financial_Health_and_Published_Reports.md](06_Financial_Health_and_Published_Reports.md) |

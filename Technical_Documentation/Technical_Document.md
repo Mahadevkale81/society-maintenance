@@ -213,13 +213,15 @@ All routes are in [src/app.js](../Backend/src/app.js). "Resident" means Member, 
 | Request size | Body limited to 1 MB | [src/app.js:65](../Backend/src/app.js#L65) |
 | Network exposure | Listens on 127.0.0.1 only, unless `HOST` is changed | [server.js:8](../Backend/server.js#L8) |
 | Admin lock-out | An Admin cannot remove their own admin role or deactivate themselves | [src/app.js:206-208](../Backend/src/app.js#L206) |
-| Email password | Never sent back to the browser | [src/app.js:220-223](../Backend/src/app.js#L220) |
+| Email password | Never sent back to the browser | [src/app.js:318-324](../Backend/src/app.js#L318) |
+| Email password at rest | Stored encrypted with AES-256-GCM (`enc:v1:…`, random IV per save, tamper-checked). The key `SETTINGS_ENCRYPTION_KEY` lives in `Backend\.env`, not in the database or the repository, and is created on first start. A plain-text value from an older version is encrypted at start-up. | [src/secrets.js](../Backend/src/secrets.js), [src/app.js:118-139](../Backend/src/app.js#L118), [server.js:8-9](../Backend/server.js#L8) |
+| Login passwords at rest | One-way salted scrypt hashes (cannot be turned back into the password) | [src/auth.js:6-18](../Backend/src/auth.js#L6) |
 
 Security gaps found:
 
 - **NOT FOUND:** HTTPS. The app speaks plain HTTP ([src/app.js:2](../Backend/src/app.js#L2), [src/app.js:674](../Backend/src/app.js#L674)), and the cookie has no `Secure` flag ([src/app.js:132](../Backend/src/app.js#L132)). This is only acceptable while it stays on 127.0.0.1.
 - **NOT FOUND:** limit on failed login attempts (brute-force protection).
-- **The email (SMTP) password is stored as plain text** in the `settings` table ([src/db.js:137](../Backend/src/db.js#L137), [src/app.js:270-273](../Backend/src/app.js#L270)). Anyone with a copy of `Backend\data\society.db` can read it.
+- **Encryption key next to the data:** the email password is encrypted, but its key is in `Backend\.env` on the same computer ([src/secrets.js](../Backend/src/secrets.js)). A copy of the database alone does not reveal the password; a copy of both the database and `Backend\.env` does. Back up `Backend\.env` with the database: without the key the email password must be entered again.
 - **Session tokens are stored as-is** in `sessions.token` ([src/auth.js:24](../Backend/src/auth.js#L24)). A copy of the database file allows using a still-valid session.
 - **NOT FOUND:** encryption of the database file.
 - **NOT FOUND:** an audit log table. Who-did-what is only kept in the columns `recorded_by`, `reviewed_by`, `published_by` and `sent_by` ([src/db.js:47](../Backend/src/db.js#L47), [57](../Backend/src/db.js#L57), [69](../Backend/src/db.js#L69), [79](../Backend/src/db.js#L79), [94](../Backend/src/db.js#L94)).
@@ -578,7 +580,7 @@ The last three expense columns were added by a migration. That is why they appea
 | reminder_auto_monthly_template, reminder_auto_half_yearly_template | text | automatic reminders |
 | bank_account_name, bank_account_number, bank_ifsc, bank_name | empty | online payment needs the first three |
 | smtp_host, smtp_port, smtp_security, smtp_user, smtp_from | empty, 465, ssl, empty, empty | email server |
-| smtp_password | empty | **stored in plain text** (see §2.6) |
+| smtp_password | empty | stored encrypted (AES-256-GCM, key in `Backend\.env`; see §2.6) |
 
 ### 5.6 Values calculated, not stored
 
@@ -833,7 +835,7 @@ Everything marked NOT FOUND in this document, in one place:
 | 3 | Payments | Real payment gateway | 1.4 |
 | 4 | Messaging | SMS / WhatsApp | 1.4 |
 | 5 | Scope | Multi-society support; SLA / performance targets | 1.4 |
-| 6 | Security | Login attempt limit; database encryption; audit log; email password stored in plain text | 2.6 |
+| 6 | Security | Login attempt limit; whole-database encryption; audit log | 2.6 |
 | 7 | Lists | Paging beyond fixed row limits | 2.7 |
 | 8 | Tooling | Version control; linter; CI; service/container definition; log files | 3.5 |
 | 9 | Data | Archiving / retention; privacy policy | 5.8 |

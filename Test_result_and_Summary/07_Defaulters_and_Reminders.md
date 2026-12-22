@@ -1,6 +1,6 @@
 # Module 07: Defaulters & Reminders
 
-Run on 2026-12-22 18:28:14 · Result: **ALL PASSED**
+Run on 2026-12-22 19:08:52 · Result: **ALL PASSED**
 
 | Type | Executed | Passed | Failed |
 |---|---:|---:|---:|
@@ -22,7 +22,7 @@ Each test runs against the real application on a fresh copy of the sample data.
 
 **Expected result:** A-103 is a defaulter, A-101 is not. Group reminder reaches all 12 residents. One-to-one to A-101 is refused. A-103 sees both messages; A-101 sees only the group one. The log records the one-to-one reminder.
 
-**Actual result:** ✅ PASS (157 ms)
+**Actual result:** ✅ PASS (166 ms)
 
 *Test file: `test/app.test.js`*
 
@@ -35,7 +35,7 @@ Each test runs against the real application on a fresh copy of the sample data.
 
 **Expected result:** Payments are accepted and B-101 is no longer listed as a defaulter.
 
-**Actual result:** ✅ PASS (55 ms)
+**Actual result:** ✅ PASS (64 ms)
 
 *Test file: `test/app.test.js`*
 

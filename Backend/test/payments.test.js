@@ -10,7 +10,7 @@ const path = require('node:path');
 const { createApp } = require('../src/app');
 const { openDb } = require('../src/db');
 const { seed } = require('../src/seed');
-const { TEST_PASSWORDS } = require('./support/passwords');
+const { TEST_PASSWORDS, TEST_SECRET_KEY } = require('./support/passwords');
 
 let tmpDir;
 let server;
@@ -73,7 +73,7 @@ before(async () => {
   const db = openDb(dbFile);
   seed(db, TEST_PASSWORDS);
   db.close();
-  server = createApp({ dbFile });
+  server = createApp({ dbFile, secretKey: TEST_SECRET_KEY });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   base = `http://127.0.0.1:${server.address().port}`;
   smtp = await startFakeSmtp();
@@ -154,6 +154,57 @@ tc({
   assert.match(mailBody(mails.at(-1)), /Email notifications are working/);
 
   assert.equal((await (await login('secretary', 'test-sec-pw')).get('/api/settings')).status, 403);
+});
+
+tc({
+  id: 'SET-04',
+  title: 'The email (SMTP) password is stored encrypted in the database',
+  steps: [
+    'Admin saves an email password; read the raw value from the database',
+    'Open a database that still holds a plain-text email password (older version)',
+    'Open that database again with a different encryption key and look at Settings',
+  ],
+  expected: 'The stored value is AES-256-GCM ciphertext ("enc:v1:...") and does not contain the password. A plain-text password is encrypted when the app starts. With the wrong key the password counts as not set, so Admin must enter it again; nothing crashes.',
+}, async () => {
+  const secrets = require('../src/secrets');
+  const admin = await login('admin', 'test-admin-pw');
+  const { settings } = (await admin.get('/api/settings')).data;
+  assert.equal((await admin.put('/api/settings', { ...settings, smtp_password: 'Secret-Pass-42' })).status, 200);
+  const raw = server.db.prepare("SELECT value FROM settings WHERE key = 'smtp_password'").get().value;
+  assert.match(raw, /^enc:v1:/);
+  assert.ok(!raw.includes('Secret-Pass-42'), 'plain text must not appear in the database');
+  assert.equal(secrets.decryptSecret(raw, TEST_SECRET_KEY), 'Secret-Pass-42');
+  assert.notEqual(secrets.encryptSecret('Secret-Pass-42', TEST_SECRET_KEY), raw, 'a fresh IV is used for every save');
+
+  // Older database with a plain-text password: encrypted on start-up.
+  const legacyFile = path.join(tmpDir, 'legacy.db');
+  const legacy = openDb(legacyFile);
+  seed(legacy, TEST_PASSWORDS);
+  legacy.prepare("UPDATE settings SET value = 'old-plain-pass' WHERE key = 'smtp_password'").run();
+  legacy.close();
+  const migrated = createApp({ dbFile: legacyFile, secretKey: TEST_SECRET_KEY });
+  const migratedRaw = migrated.db.prepare("SELECT value FROM settings WHERE key = 'smtp_password'").get().value;
+  migrated.db.close();
+  assert.match(migratedRaw, /^enc:v1:/);
+  assert.equal(secrets.decryptSecret(migratedRaw, TEST_SECRET_KEY), 'old-plain-pass');
+
+  // Wrong key: the password is unreadable and reported as not set.
+  const otherKey = secrets.parseKey(secrets.generateKey());
+  assert.equal(secrets.decryptSecret(migratedRaw, otherKey), null);
+  const wrong = createApp({ dbFile: legacyFile, secretKey: otherKey });
+  await new Promise((resolve) => wrong.listen(0, '127.0.0.1', resolve));
+  try {
+    const res = await fetch(`http://127.0.0.1:${wrong.address().port}/api/login`, {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username: 'admin', password: 'test-admin-pw' }),
+    });
+    const cookie = res.headers.get('set-cookie').split(';')[0];
+    const shown = await (await fetch(`http://127.0.0.1:${wrong.address().port}/api/settings`, { headers: { cookie } })).json();
+    assert.equal(shown.settings.smtp_password_set, false);
+    assert.equal(shown.settings.smtp_password, '');
+  } finally {
+    await new Promise((resolve) => wrong.close(resolve));
+  }
+  assert.throws(() => createApp({ dbFile: legacyFile, secretKey: 'too-short' }), /SETTINGS_ENCRYPTION_KEY/);
 });
 
 tc({

@@ -1,6 +1,6 @@
 # Module 09: Receipts
 
-Run on 2026-12-22 18:28:14 · Result: **ALL PASSED**
+Run on 2026-12-22 19:08:52 · Result: **ALL PASSED**
 
 | Type | Executed | Passed | Failed |
 |---|---:|---:|---:|
@@ -20,7 +20,7 @@ Each test runs against the real application on a fresh copy of the sample data.
 
 **Expected result:** 6 receipts numbered R-xxxxxx. The download is a valid PDF file named Receipt-R-…-A-101-YYYY-MM.pdf showing receipt number, member name, Rs. 2,500.00 and society name.
 
-**Actual result:** ✅ PASS (84 ms)
+**Actual result:** ✅ PASS (74 ms)
 
 *Test file: `test/features.test.js`*
 
@@ -33,7 +33,7 @@ Each test runs against the real application on a fresh copy of the sample data.
 
 **Expected result:** Bank Transfer receipt has "UTR number" and the UTR; UPI receipt has "UPI transaction number" and the number; Cheque receipt has "Cheque number" and the 6-digit number; Cash receipt has no number row. The old generic "Reference" label is gone.
 
-**Actual result:** ✅ PASS (80 ms)
+**Actual result:** ✅ PASS (81 ms)
 
 *Test file: `test/features.test.js`*
 
@@ -48,7 +48,7 @@ Each test runs against the real application on a fresh copy of the sample data.
 
 **Expected result:** a102: not found (404). Secretary and Chairman: 200. Admin: 403. Logged out: 401.
 
-**Actual result:** ✅ PASS (320 ms)
+**Actual result:** ✅ PASS (364 ms)
 
 *Test file: `test/features.test.js`*
 
@@ -61,7 +61,7 @@ Each test runs against the real application on a fresh copy of the sample data.
 
 **Expected result:** New receipt shows Rs. 1,000.00, "Cheque number 654321" and the balance left for that month. Every payment has a receipt number.
 
-**Actual result:** ✅ PASS (141 ms)
+**Actual result:** ✅ PASS (145 ms)
 
 *Test file: `test/features.test.js`*
 
