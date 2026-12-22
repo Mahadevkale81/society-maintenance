@@ -1,6 +1,6 @@
 # Module 04: Maintenance Bills & Payments
 
-Run on 2026-12-22 19:08:52 · Result: **ALL PASSED**
+Run on 2026-12-22 19:50:19 · Result: **ALL PASSED**
 
 | Type | Executed | Passed | Failed |
 |---|---:|---:|---:|
@@ -20,7 +20,7 @@ Each test runs against the real application on a fresh copy of the sample data.
 
 **Expected result:** a103 sees 6 own bills, Rs 7,500 pending over 3 months, older months overdue. a101 has nothing pending.
 
-**Actual result:** ✅ PASS (131 ms)
+**Actual result:** ✅ PASS (157 ms)
 
 *Test file: `test/app.test.js`*
 
@@ -35,7 +35,7 @@ Each test runs against the real application on a fresh copy of the sample data.
 
 **Expected result:** Overpayment and unknown mode refused (400). Rs 1,000 cash accepted; pending drops by 1,000 and status becomes partial.
 
-**Actual result:** ✅ PASS (94 ms)
+**Actual result:** ✅ PASS (99 ms)
 
 *Test file: `test/app.test.js`*
 
@@ -48,7 +48,7 @@ Each test runs against the real application on a fresh copy of the sample data.
 
 **Expected result:** Missing or invalid numbers are refused (400) with the right field name. The valid cheque payment is saved with its number.
 
-**Actual result:** ✅ PASS (83 ms)
+**Actual result:** ✅ PASS (81 ms)
 
 *Test file: `test/app.test.js`*
 
@@ -63,7 +63,7 @@ Each test runs against the real application on a fresh copy of the sample data.
 
 **Expected result:** Chairman has flat A-201 with 6 bills and 6 receipts; both committee flats are in the dues list; recording own payment is refused (403); flat is required and cannot be shared; admin has no flat pages.
 
-**Actual result:** ✅ PASS (182 ms)
+**Actual result:** ✅ PASS (175 ms)
 
 *Test file: `test/app.test.js`*
 

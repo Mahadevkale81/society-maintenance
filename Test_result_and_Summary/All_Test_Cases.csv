@@ -1,20 +1,27 @@
 ﻿"Module","Test ID","Type","Test case","Steps","Expected result","Actual result","Duration (ms)","Error / detail","Source"
 "Login & Access Control","AUTH-01","Automated","Login rejects a wrong password and works for every role","1. Log in as admin with a wrong password
-2. Log in as admin, chairman, secretary and member a101 with correct passwords","Wrong password is refused (401). Each correct login returns the right role and never returns the password hash.","PASS","494","","test/app.test.js"
-"Login & Access Control","AUTH-02","Automated","Requests without logging in are refused","1. Without logging in, open My Maintenance, Users and Financial Health data","All are refused with 401 (Please log in).","PASS","15","","test/app.test.js"
+2. Log in as admin, chairman, secretary and member a101 with correct passwords","Wrong password is refused (401). Each correct login returns the right role and never returns the password hash.","PASS","531","","test/app.test.js"
+"Login & Access Control","AUTH-02","Automated","Requests without logging in are refused","1. Without logging in, open My Maintenance, Users and Financial Health data","All are refused with 401 (Please log in).","PASS","12","","test/app.test.js"
 "Login & Access Control","AUTH-03","Automated","Each role can only reach its own areas","1. Admin opens Users, Settings and Financial Health
 2. Chairman and Secretary open Financial Health, Dues, Defaulters, Users and Settings
-3. Member opens My Maintenance, Financial Reports, Users, Dues, record payment and group reminder","Admin: users and settings only. Chairman/Secretary: finance only, not users or settings. Member: own data and reports only (403 elsewhere).","PASS","429","","test/app.test.js"
+3. Member opens My Maintenance, Financial Reports, Users, Dues, record payment and group reminder","Admin: users and settings only. Chairman/Secretary: finance only, not users or settings. Member: own data and reports only (403 elsewhere).","PASS","375","","test/app.test.js"
 "Login & Access Control","AUTH-04","Automated","Web page is served and unsafe requests are blocked","1. Open the home page and app script
 2. Request files outside the web folder using ../ tricks
-3. Post a login form from another site (non-JSON)","Page and script load (200). Files outside the web folder are not served (404). Non-JSON form post is refused (415).","PASS","14","","test/app.test.js"
+3. Post a login form from another site (non-JSON)","Page and script load (200). Files outside the web folder are not served (404). Non-JSON form post is refused (415).","PASS","37","","test/app.test.js"
 "Login & Access Control","AUTH-05","Automated","Users can change their own password and other sessions are invalidated","1. Log in as a101 in two sessions
 2. Reject an incorrect current password and a too-short new password
 3. Change the password
-4. Verify the active session works, the other session ends, and the new password works","Password changes require the current password and a 6-128 character replacement. Existing data is untouched.","PASS","728","","test/app.test.js"
+4. Verify the active session works, the other session ends, and the new password works","Password changes require the current password and a 6-128 character replacement. Existing data is untouched.","PASS","666","","test/app.test.js"
 "Login & Access Control","AUTH-06","Automated","Forgot password sends a one-time code to the registered email","1. Request recovery for an unknown username and a real account
 2. Receive the code via the configured email server
-3. Exhaust attempts, request a fresh code, reset the password, and verify the code cannot be reused","Requests do not disclose account existence. Codes expire, allow five attempts and are single-use; resetting a password ends all account sessions.","PASS","538","","test/app.test.js"
+3. Exhaust attempts, request a fresh code, reset the password, and verify the code cannot be reused","Requests do not disclose account existence. Codes expire, allow five attempts and are single-use; resetting a password ends all account sessions.","PASS","602","","test/app.test.js"
+"Login & Access Control","AUTH-07","Automated","Repeated wrong passwords are paused; the session cookie is Secure when hosted on HTTPS","1. Try to log in as secretary with a wrong password 10 times from one address
+2. Try once more with the correct password
+3. Log in as chairman (another username) from the same address
+4. Start the app with COOKIE_SECURE and TRUST_PROXY (hosting set-up) and log in through two different forwarded addresses","The 11th attempt is refused with 429 ""Too many failed login attempts"" even with the right password; other usernames are not affected. Behind HTTPS the cookie carries the Secure flag, and the pause is counted per forwarded client address.","PASS","979","","test/app.test.js"
+"Login & Access Control","AUTH-08","Automated","First start on a hosting service creates an empty database with only one Admin","1. Create the first database with a too-short ADMIN_INITIAL_PASSWORD
+2. Create it with a valid password, start the app and log in as that Admin
+3. Try to create it again over the existing database","A short password is refused. The new database has exactly one user (Admin), no bills, payments or expenses, and the Admin can log in. An existing database is never overwritten.","PASS","260","","test/app.test.js"
 "Login & Access Control","UI-AUTH-01","Browser","Wrong password shows ""Invalid username or password""","","Check passes","PASS","","","scripts/ui-check.js"
 "Login & Access Control","UI-AUTH-02","Browser","Login page opens the forgot password form","","Check passes","PASS","","","scripts/ui-check.js"
 "Login & Access Control","UI-AUTH-03","Browser","Forgot password explains when outgoing email is not configured","","Check passes","PASS","","","scripts/ui-check.js"
@@ -28,42 +35,42 @@
 "User Management","USR-01","Automated","Admin creates, deactivates and resets users; duplicates and self-lockout are prevented","1. Admin creates member d101 (flat D-101)
 2. Tries duplicate username, duplicate flat, member without flat, 3-character password
 3. Resets d101 password, then deactivates d101
-4. Tries to remove own admin role and to deactivate self","User created and can log in. Duplicates/invalid refused. Password reset logs out old sessions and new password works. Deactivated user cannot log in. Admin cannot lock themself out.","PASS","252","","test/app.test.js"
+4. Tries to remove own admin role and to deactivate self","User created and can log in. Duplicates/invalid refused. Password reset logs out old sessions and new password works. Deactivated user cannot log in. Admin cannot lock themself out.","PASS","359","","test/app.test.js"
 "User Management","USR-02","Automated","Admin sets each resident's payment option (monthly / 6-monthly)","1. Admin opens Users
 2. Sets a101 to ""yearly""
-3. Sets a101 to 6-monthly, then back to monthly","a101 is monthly and a104 is 6-monthly in sample data. ""yearly"" is refused (400). Changes are saved.","PASS","98","","test/features.test.js"
+3. Sets a101 to 6-monthly, then back to monthly","a101 is monthly and a104 is 6-monthly in sample data. ""yearly"" is refused (400). Changes are saved.","PASS","105","","test/features.test.js"
 "User Management","UI-USR-01","Browser","Admin: ""Users"" page opens without errors","","Check passes","PASS","","","scripts/ui-check.js"
 "User Management","UI-USR-02","Browser","Admin adds a member","","Check passes","PASS","","","scripts/ui-check.js"
 "User Management","UI-USR-03","Browser","New member is saved with the 6-monthly payment option","","Check passes","PASS","","","scripts/ui-check.js"
 "User Management","UI-USR-04","Browser","Admin deactivates the member","","Check passes","PASS","","","scripts/ui-check.js"
 "Site Settings","SET-01","Automated","Site settings drive generated bills; invalid settings are refused","1. Admin saves due day 31 and maintenance 0
 2. Admin saves maintenance Rs 3,000, due day 5, new society name
-3. Secretary generates next month's bills twice","Invalid values refused (400). New name shows for everyone. 12 bills of Rs 3,000 due on the 5th are created; generating again creates none.","PASS","126","","test/app.test.js"
+3. Secretary generates next month's bills twice","Invalid values refused (400). New name shows for everyone. 12 bills of Rs 3,000 due on the 5th are created; generating again creates none.","PASS","124","","test/app.test.js"
 "Site Settings","SET-02","Automated","Admin saves bank account and email settings; the email password is never shown","1. Admin saves an invalid IFSC, an invalid account number, and an email server without sender
 2. Admin saves email server settings with a password
 3. Saves again with the password left blank, then sends a test email
-4. Secretary tries to open Settings","Invalid values refused (400). Password is stored but returned blank with ""password set"". Blank password keeps the saved one; test email is delivered with the saved login. Secretary is refused (403).","PASS","340","","test/payments.test.js"
+4. Secretary tries to open Settings","Invalid values refused (400). Password is stored but returned blank with ""password set"". Blank password keeps the saved one; test email is delivered with the saved login. Secretary is refused (403).","PASS","359","","test/payments.test.js"
 "Site Settings","SET-03","Automated","Test email diagnoses SMTP authentication failures without exposing credentials","1. Admin attempts Gmail SMTP with missing authentication
-2. Admin saves a wrong email password and sends a test email","Sending fails with an actionable 530/535 authentication message and never reveals encoded credentials (502).","PASS","139","","test/payments.test.js"
+2. Admin saves a wrong email password and sends a test email","Sending fails with an actionable 530/535 authentication message and never reveals encoded credentials (502).","PASS","121","","test/payments.test.js"
 "Site Settings","SET-04","Automated","The email (SMTP) password is stored encrypted in the database","1. Admin saves an email password; read the raw value from the database
 2. Open a database that still holds a plain-text email password (older version)
-3. Open that database again with a different encryption key and look at Settings","The stored value is AES-256-GCM ciphertext (""enc:v1:..."") and does not contain the password. A plain-text password is encrypted when the app starts. With the wrong key the password counts as not set, so Admin must enter it again; nothing crashes.","PASS","694","","test/payments.test.js"
+3. Open that database again with a different encryption key and look at Settings","The stored value is AES-256-GCM ciphertext (""enc:v1:..."") and does not contain the password. A plain-text password is encrypted when the app starts. With the wrong key the password counts as not set, so Admin must enter it again; nothing crashes.","PASS","601","","test/payments.test.js"
 "Site Settings","UI-SET-01","Browser","Admin: ""Site Settings"" page opens without errors","","Check passes","PASS","","","scripts/ui-check.js"
 "Site Settings","UI-SET-02","Browser","Settings page has bank account and email sections","","Check passes","PASS","","","scripts/ui-check.js"
 "Site Settings","UI-SET-03","Browser","Test email without email setup gives a clear message","","Check passes","PASS","","","scripts/ui-check.js"
 "Site Settings","UI-SET-04","Browser","Admin saves settings","","Check passes","PASS","","","scripts/ui-check.js"
 "Maintenance Bills & Payments","BILL-01","Automated","Member sees only their own bills with the correct pending amount","1. Log in as a103 (3 unpaid months) and open My Maintenance
-2. Log in as a101 (fully paid)","a103 sees 6 own bills, Rs 7,500 pending over 3 months, older months overdue. a101 has nothing pending.","PASS","131","","test/app.test.js"
+2. Log in as a101 (fully paid)","a103 sees 6 own bills, Rs 7,500 pending over 3 months, older months overdue. a101 has nothing pending.","PASS","157","","test/app.test.js"
 "Maintenance Bills & Payments","BILL-02","Automated","Recording a payment reduces the pending amount; overpayment is refused","1. Secretary opens C-101 pending bill
 2. Records more than pending
 3. Records an unknown mode
-4. Records Rs 1,000 cash","Overpayment and unknown mode refused (400). Rs 1,000 cash accepted; pending drops by 1,000 and status becomes partial.","PASS","94","","test/app.test.js"
+4. Records Rs 1,000 cash","Overpayment and unknown mode refused (400). Rs 1,000 cash accepted; pending drops by 1,000 and status becomes partial.","PASS","99","","test/app.test.js"
 "Maintenance Bills & Payments","BILL-03","Automated","Recording a payment requires the UTR / UPI transaction / cheque number for that mode","1. Secretary records a Bank Transfer without UTR, a UPI payment without transaction number, a cheque with a 5-digit number
-2. Secretary records a cheque with number 123456","Missing or invalid numbers are refused (400) with the right field name. The valid cheque payment is saved with its number.","PASS","83","","test/app.test.js"
+2. Secretary records a cheque with number 123456","Missing or invalid numbers are refused (400) with the right field name. The valid cheque payment is saved with its number.","PASS","81","","test/app.test.js"
 "Maintenance Bills & Payments","BILL-04","Automated","Chairman and Secretary are residents with their own flat, bills, receipts and notices","1. Chairman opens My Maintenance, receipts, notices and payment info
 2. Secretary opens the Dues list
 3. Secretary tries to record a payment for the Secretary's own flat
-4. Admin creates a chairman without a flat, and a member in the chairman's flat","Chairman has flat A-201 with 6 bills and 6 receipts; both committee flats are in the dues list; recording own payment is refused (403); flat is required and cannot be shared; admin has no flat pages.","PASS","182","","test/app.test.js"
+4. Admin creates a chairman without a flat, and a member in the chairman's flat","Chairman has flat A-201 with 6 bills and 6 receipts; both committee flats are in the dues list; recording own payment is refused (403); flat is required and cannot be shared; admin has no flat pages.","PASS","175","","test/app.test.js"
 "Maintenance Bills & Payments","UI-BILL-01","Browser","Member: ""My Maintenance"" page opens without errors","","Check passes","PASS","","","scripts/ui-check.js"
 "Maintenance Bills & Payments","UI-BILL-02","Browser","Member dashboard shows total pending Rs 7,500","","Check passes","PASS","","","scripts/ui-check.js"
 "Maintenance Bills & Payments","UI-BILL-03","Browser","Member dashboard shows the payment option (Monthly)","","Check passes","PASS","","","scripts/ui-check.js"
@@ -81,7 +88,7 @@
 "Maintenance Bills & Payments","UI-BILL-15","Browser","Member (phone): ""My Maintenance"" page opens without errors","","Check passes","PASS","","","scripts/ui-check.js"
 "Expenses","EXP-01","Automated","Expenses record who was paid and the UTR / cheque / cash memo number","1. Secretary adds expenses with: negative amount, future date, no payee, unknown mode, bank transfer without UTR, bad UTR, 5-digit cheque, cash without memo
 2. Adds valid cash (memo CM/2026/77), bank transfer (UTR) and cheque (400999) expenses
-3. Opens the expense list","All invalid entries refused (400). Valid entries saved with payee, mode and number. Seeded security salary has a UTR; every cash expense has a cash memo number.","PASS","79","","test/app.test.js"
+3. Opens the expense list","All invalid entries refused (400). Valid entries saved with payee, mode and number. Seeded security salary has a UTR; every cash expense has a cash memo number.","PASS","84","","test/app.test.js"
 "Expenses","UI-EXP-01","Browser","Secretary: ""Expenses"" page opens without errors","","Check passes","PASS","","","scripts/ui-check.js"
 "Expenses","UI-EXP-02","Browser","Choosing Cash asks for the ""Cash memo number""","","Check passes","PASS","","","scripts/ui-check.js"
 "Expenses","UI-EXP-03","Browser","Cash expense saved with cash memo number CM/UI/001","","Check passes","PASS","","","scripts/ui-check.js"
@@ -92,7 +99,7 @@
 2. Tries an invalid range (From after To)
 3. Publishes the report with notes
 4. Member b102 and the Secretary open Financial Reports and Notices","Billed = 12 flats x 6 months x Rs 2,500; pending = billed - collected; net = received - expenses; 100% only when nothing is pending. Invalid range refused. Report shows publisher ""Rajesh Sharma (Chairman)"", notes, and a notice reaches all residents. No defaulter names in the report.","PASS","166","","test/app.test.js"
-"Financial Health & Published Reports","FIN-02","Automated","Published reports never show 100% collection while bills are pending","1. Member opens Financial Reports (two sample reports: May-Jul and Aug-Oct)","May-Jul: 100%, nothing pending, 0 flats with unpaid bills. Aug-Oct: below 100%, amount pending, 4 or more flats with unpaid bills. Every month shows 100% only if nothing is pending.","PASS","66","","test/features.test.js"
+"Financial Health & Published Reports","FIN-02","Automated","Published reports never show 100% collection while bills are pending","1. Member opens Financial Reports (two sample reports: May-Jul and Aug-Oct)","May-Jul: 100%, nothing pending, 0 flats with unpaid bills. Aug-Oct: below 100%, amount pending, 4 or more flats with unpaid bills. Every month shows 100% only if nothing is pending.","PASS","79","","test/features.test.js"
 "Financial Health & Published Reports","UI-FIN-01","Browser","Member dashboard shows the latest report published by the Chairman","","Check passes","PASS","","","scripts/ui-check.js"
 "Financial Health & Published Reports","UI-FIN-02","Browser","Member menu has ""Financial Reports""","","Check passes","PASS","","","scripts/ui-check.js"
 "Financial Health & Published Reports","UI-FIN-03","Browser","Member received a notice for each published report","","Check passes","PASS","","","scripts/ui-check.js"
@@ -111,7 +118,7 @@
 3. Sends a one-to-one reminder to A-103, and tries one to fully-paid A-101
 4. A-103 and A-101 open Notices; Chairman opens Reminder Log","A-103 is a defaulter, A-101 is not. Group reminder reaches all 12 residents. One-to-one to A-101 is refused. A-103 sees both messages; A-101 sees only the group one. The log records the one-to-one reminder.","PASS","166","","test/app.test.js"
 "Defaulters & Reminders","REM-02","Automated","Paying all overdue bills removes a member from the defaulter list","1. Secretary records UPI payments (with transaction numbers) for all of B-101's overdue bills
-2. Open the defaulter list","Payments are accepted and B-101 is no longer listed as a defaulter.","PASS","64","","test/app.test.js"
+2. Open the defaulter list","Payments are accepted and B-101 is no longer listed as a defaulter.","PASS","66","","test/app.test.js"
 "Defaulters & Reminders","UI-REM-01","Browser","Member: ""Notices & Reminders"" page opens without errors","","Check passes","PASS","","","scripts/ui-check.js"
 "Defaulters & Reminders","UI-REM-02","Browser","Secretary: ""Defaulters & Reminders"" page opens without errors","","Check passes","PASS","","","scripts/ui-check.js"
 "Defaulters & Reminders","UI-REM-03","Browser","One-to-one reminder sent to a defaulter","","Check passes","PASS","","","scripts/ui-check.js"
@@ -119,26 +126,26 @@
 "Defaulters & Reminders","UI-REM-05","Browser","Secretary: ""Reminder Log"" page opens without errors","","Check passes","PASS","","","scripts/ui-check.js"
 "Defaulters & Reminders","UI-REM-06","Browser","Member: ""Notices & Reminders"" page opens without errors","","Check passes","PASS","","","scripts/ui-check.js"
 "Defaulters & Reminders","UI-REM-07","Browser","Member sees both personal and group notices","","Check passes","PASS","","","scripts/ui-check.js"
-"Automatic Reminders","AUTO-01","Automated","No automatic reminder before the 5th of the month","1. Run the reminder check on 4 April 2030","No reminders are sent.","PASS","395","","test/features.test.js"
+"Automatic Reminders","AUTO-01","Automated","No automatic reminder before the 5th of the month","1. Run the reminder check on 4 April 2030","No reminders are sent.","PASS","421","","test/features.test.js"
 "Automatic Reminders","AUTO-02","Automated","On 5 April, monthly and 6-monthly members who have not paid get reminders","1. Run the reminder check on 5 April 2030 at 9:00
 2. Check each member's reminders
-3. Run it again later the same day and on 20 April","1 monthly reminder (unpaid member, Rs 2,500 for Apr 2030 due 10 Apr) and 2 six-monthly reminders (Rs 15,000 for Apr-Sep; Rs 10,000 for the partly paid member). Paid and inactive members get none. Runs only once per month.","PASS","411","","test/features.test.js"
-"Automatic Reminders","AUTO-03","Automated","6-monthly reminders only in April and October; a missed 5th is caught up later that month","1. Run the check on 5 May, 5 September and 8 October 2030","May and September: monthly only. 8 October: monthly and 6-monthly (Oct 2030 - Mar 2031) for all three 6-monthly members.","PASS","410","","test/features.test.js"
+3. Run it again later the same day and on 20 April","1 monthly reminder (unpaid member, Rs 2,500 for Apr 2030 due 10 Apr) and 2 six-monthly reminders (Rs 15,000 for Apr-Sep; Rs 10,000 for the partly paid member). Paid and inactive members get none. Runs only once per month.","PASS","355","","test/features.test.js"
+"Automatic Reminders","AUTO-03","Automated","6-monthly reminders only in April and October; a missed 5th is caught up later that month","1. Run the check on 5 May, 5 September and 8 October 2030","May and September: monthly only. 8 October: monthly and 6-monthly (Oct 2030 - Mar 2031) for all three 6-monthly members.","PASS","382","","test/features.test.js"
 "Automatic Reminders","AUTO-04","Automated","Automatic reminders appear in the member's Notices and in the Reminder Log as automatic","1. Run the check for the 5th of this month on the sample data
 2. a103 (unpaid) and a101 (paid) open Notices
-3. Chairman opens Reminder Log","a103 sees an automatic monthly reminder; a101 does not. The log shows it with sender ""Automatic"".","PASS","357","","test/features.test.js"
+3. Chairman opens Reminder Log","a103 sees an automatic monthly reminder; a101 does not. The log shows it with sender ""Automatic"".","PASS","298","","test/features.test.js"
 "Automatic Reminders","UI-AUTO-01","Browser","Automatic reminder is shown in the member's Notices","","Check passes","PASS","","","scripts/ui-check.js"
 "Automatic Reminders","UI-AUTO-02","Browser","Reminder Log lists automatic reminders as ""Automatic""","","Check passes","PASS","","","scripts/ui-check.js"
 "Receipts","RCT-01","Automated","Member sees their receipts and downloads a valid PDF","1. a101 opens My Receipts
-2. Downloads the newest receipt","6 receipts numbered R-xxxxxx. The download is a valid PDF file named Receipt-R-…-A-101-YYYY-MM.pdf showing receipt number, member name, Rs. 2,500.00 and society name.","PASS","74","","test/features.test.js"
+2. Downloads the newest receipt","6 receipts numbered R-xxxxxx. The download is a valid PDF file named Receipt-R-…-A-101-YYYY-MM.pdf showing receipt number, member name, Rs. 2,500.00 and society name.","PASS","86","","test/features.test.js"
 "Receipts","RCT-02","Automated","PDF receipt shows the UTR number, UPI transaction number or cheque number for the payment mode","1. a101 downloads one receipt for each payment mode in the sample data (Bank Transfer, UPI, Cheque, Cash)
-2. Read the PDF text","Bank Transfer receipt has ""UTR number"" and the UTR; UPI receipt has ""UPI transaction number"" and the number; Cheque receipt has ""Cheque number"" and the 6-digit number; Cash receipt has no number row. The old generic ""Reference"" label is gone.","PASS","81","","test/features.test.js"
+2. Read the PDF text","Bank Transfer receipt has ""UTR number"" and the UTR; UPI receipt has ""UPI transaction number"" and the number; Cheque receipt has ""Cheque number"" and the 6-digit number; Cash receipt has no number row. The old generic ""Reference"" label is gone.","PASS","99","","test/features.test.js"
 "Receipts","RCT-03","Automated","Receipt access: members only their own; Chairman/Secretary any; Admin none","1. a102 opens a101's receipt
 2. Secretary and Chairman open it
 3. Admin opens it
-4. Open it without logging in","a102: not found (404). Secretary and Chairman: 200. Admin: 403. Logged out: 401.","PASS","364","","test/features.test.js"
+4. Open it without logging in","a102: not found (404). Secretary and Chairman: 200. Admin: 403. Logged out: 401.","PASS","415","","test/features.test.js"
 "Receipts","RCT-04","Automated","A newly recorded payment gets a receipt showing the amount, cheque number and remaining balance","1. Secretary records Rs 1,000 by cheque 654321 for C-101
-2. C-101 opens My Receipts and downloads the new receipt","New receipt shows Rs. 1,000.00, ""Cheque number 654321"" and the balance left for that month. Every payment has a receipt number.","PASS","145","","test/features.test.js"
+2. C-101 opens My Receipts and downloads the new receipt","New receipt shows Rs. 1,000.00, ""Cheque number 654321"" and the balance left for that month. Every payment has a receipt number.","PASS","179","","test/features.test.js"
 "Receipts","UI-RCT-01","Browser","Member ""My Receipts"" lists receipts","","Check passes","PASS","","","scripts/ui-check.js"
 "Receipts","UI-RCT-02","Browser","""Download PDF"" link downloads a PDF file","","Check passes","PASS","","","scripts/ui-check.js"
 "Receipts","UI-RCT-03","Browser","UPI receipt PDF shows ""UPI transaction number"" and the number","","Check passes","PASS","","","scripts/ui-check.js"
@@ -153,20 +160,20 @@
 2. Submits with: too-short UTR, UTR with spaces, more than pending, future date, another member's bill
 3. Submits a valid transfer with UTR utra1030001
 4. Tries to submit again for the same bill, and reuses the same UTR on another bill
-5. Check the email received and the defaulter list","Invalid submissions refused. Valid one saved (UTR in capitals) with status pending; bill shows ""verification in progress"" and is not marked paid. Duplicate bill / UTR refused (409). Secretary gets an email with flat and UTR. The bill is not counted as overdue.","PASS","381","","test/payments.test.js"
+5. Check the email received and the defaulter list","Invalid submissions refused. Valid one saved (UTR in capitals) with status pending; bill shows ""verification in progress"" and is not marked paid. Duplicate bill / UTR refused (409). Secretary gets an email with flat and UTR. The bill is not counted as overdue.","PASS","350","","test/payments.test.js"
 "Online Payment & Verification","ONL-02","Automated","Secretary confirms the transfer: bill becomes Paid and the receipt appears for everyone","1. Member and Admin try to confirm (not allowed)
 2. Secretary confirms the transfer, then tries to confirm it again
 3. Secretary and Chairman open payment records; member opens bills, online payments and receipts
-4. Member downloads the receipt of the online payment","Member/Admin refused (403). Confirmation creates receipt R-xxxxxx, marks the bill Paid; second confirm refused (409). The payment is first in both committee members' records with UTR and ""verified"". The member can download the online payment's receipt as a PDF file showing Bank Transfer and the UTR.","PASS","295","","test/payments.test.js"
+4. Member downloads the receipt of the online payment","Member/Admin refused (403). Confirmation creates receipt R-xxxxxx, marks the bill Paid; second confirm refused (409). The payment is first in both committee members' records with UTR and ""verified"". The member can download the online payment's receipt as a PDF file showing Bank Transfer and the UTR.","PASS","335","","test/payments.test.js"
 "Online Payment & Verification","ONL-03","Automated","Secretary rejects a transfer with a reason; member sees it and can submit again","1. a103 submits a transfer
 2. Secretary rejects without a reason, then with a reason
-3. a103 checks status and submits again with the same UTR","Reason is required (400). Rejected status and reason visible to member; bill is no longer ""in verification"" and not paid; resubmission is accepted.","PASS","177","","test/payments.test.js"
+3. a103 checks status and submits again with the same UTR","Reason is required (400). Rejected status and reason visible to member; bill is no longer ""in verification"" and not paid; resubmission is accepted.","PASS","198","","test/payments.test.js"
 "Online Payment & Verification","ONL-04","Automated","Secretary's own transfer is emailed to the Chairman, and only the Chairman can verify it","1. Chairman generates next month's bills
 2. Secretary pays the Secretary's own bill by transfer
-3. Secretary tries to confirm/reject it; Chairman confirms","Email goes to the Chairman. Secretary is refused (403). Chairman's confirmation marks the Secretary's bill Paid.","PASS","251","","test/payments.test.js"
-"Online Payment & Verification","ONL-05","Automated","Sample pending transfer from B-101 is waiting for verification","1. Chairman opens Payment Verification","B-101's transfer with UTR UTR2026101200001 is listed as waiting.","PASS","76","","test/payments.test.js"
+3. Secretary tries to confirm/reject it; Chairman confirms","Email goes to the Chairman. Secretary is refused (403). Chairman's confirmation marks the Secretary's bill Paid.","PASS","273","","test/payments.test.js"
+"Online Payment & Verification","ONL-05","Automated","Sample pending transfer from B-101 is waiting for verification","1. Chairman opens Payment Verification","B-101's transfer with UTR UTR2026101200001 is listed as waiting.","PASS","83","","test/payments.test.js"
 "Online Payment & Verification","ONL-06","Automated","Without email settings the status says so; without bank details members cannot pay","1. Admin clears email settings; C-101 submits a transfer
-2. Admin clears the bank account number; C-101 tries to pay again","Submission shows ""Email not set up"". Without bank details the Pay information is empty and payment is refused (400).","PASS","222","","test/payments.test.js"
+2. Admin clears the bank account number; C-101 tries to pay again","Submission shows ""Email not set up"". Without bank details the Pay information is empty and payment is refused (400).","PASS","254","","test/payments.test.js"
 "Online Payment & Verification","UI-ONL-01","Browser","Pay dialog shows the society bank account and IFSC","","Check passes","PASS","","","scripts/ui-check.js"
 "Online Payment & Verification","UI-ONL-02","Browser","Member submits a net banking transfer with its UTR","","Check passes","PASS","","","scripts/ui-check.js"
 "Online Payment & Verification","UI-ONL-03","Browser","Bill shows ""Payment verification in progress""","","Check passes","PASS","","","scripts/ui-check.js"

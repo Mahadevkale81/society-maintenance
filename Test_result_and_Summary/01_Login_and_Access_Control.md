@@ -1,10 +1,10 @@
 # Module 01: Login & Access Control
 
-Run on 2026-12-22 19:08:52 · Result: **ALL PASSED**
+Run on 2026-12-22 19:50:19 · Result: **ALL PASSED**
 
 | Type | Executed | Passed | Failed |
 |---|---:|---:|---:|
-| Automated test cases | 6 | 6 | 0 |
+| Automated test cases | 8 | 8 | 0 |
 | Browser checks | 10 | 10 | 0 |
 
 ## Automated test cases
@@ -20,7 +20,7 @@ Each test runs against the real application on a fresh copy of the sample data.
 
 **Expected result:** Wrong password is refused (401). Each correct login returns the right role and never returns the password hash.
 
-**Actual result:** ✅ PASS (494 ms)
+**Actual result:** ✅ PASS (531 ms)
 
 *Test file: `test/app.test.js`*
 
@@ -32,7 +32,7 @@ Each test runs against the real application on a fresh copy of the sample data.
 
 **Expected result:** All are refused with 401 (Please log in).
 
-**Actual result:** ✅ PASS (15 ms)
+**Actual result:** ✅ PASS (12 ms)
 
 *Test file: `test/app.test.js`*
 
@@ -46,7 +46,7 @@ Each test runs against the real application on a fresh copy of the sample data.
 
 **Expected result:** Admin: users and settings only. Chairman/Secretary: finance only, not users or settings. Member: own data and reports only (403 elsewhere).
 
-**Actual result:** ✅ PASS (429 ms)
+**Actual result:** ✅ PASS (375 ms)
 
 *Test file: `test/app.test.js`*
 
@@ -60,7 +60,7 @@ Each test runs against the real application on a fresh copy of the sample data.
 
 **Expected result:** Page and script load (200). Files outside the web folder are not served (404). Non-JSON form post is refused (415).
 
-**Actual result:** ✅ PASS (14 ms)
+**Actual result:** ✅ PASS (37 ms)
 
 *Test file: `test/app.test.js`*
 
@@ -75,7 +75,7 @@ Each test runs against the real application on a fresh copy of the sample data.
 
 **Expected result:** Password changes require the current password and a 6-128 character replacement. Existing data is untouched.
 
-**Actual result:** ✅ PASS (728 ms)
+**Actual result:** ✅ PASS (666 ms)
 
 *Test file: `test/app.test.js`*
 
@@ -89,7 +89,36 @@ Each test runs against the real application on a fresh copy of the sample data.
 
 **Expected result:** Requests do not disclose account existence. Codes expire, allow five attempts and are single-use; resetting a password ends all account sessions.
 
-**Actual result:** ✅ PASS (538 ms)
+**Actual result:** ✅ PASS (602 ms)
+
+*Test file: `test/app.test.js`*
+
+### AUTH-07 — Repeated wrong passwords are paused; the session cookie is Secure when hosted on HTTPS
+
+**Steps**
+
+1. Try to log in as secretary with a wrong password 10 times from one address
+2. Try once more with the correct password
+3. Log in as chairman (another username) from the same address
+4. Start the app with COOKIE_SECURE and TRUST_PROXY (hosting set-up) and log in through two different forwarded addresses
+
+**Expected result:** The 11th attempt is refused with 429 "Too many failed login attempts" even with the right password; other usernames are not affected. Behind HTTPS the cookie carries the Secure flag, and the pause is counted per forwarded client address.
+
+**Actual result:** ✅ PASS (979 ms)
+
+*Test file: `test/app.test.js`*
+
+### AUTH-08 — First start on a hosting service creates an empty database with only one Admin
+
+**Steps**
+
+1. Create the first database with a too-short ADMIN_INITIAL_PASSWORD
+2. Create it with a valid password, start the app and log in as that Admin
+3. Try to create it again over the existing database
+
+**Expected result:** A short password is refused. The new database has exactly one user (Admin), no bills, payments or expenses, and the Admin can log in. An existing database is never overwritten.
+
+**Actual result:** ✅ PASS (260 ms)
 
 *Test file: `test/app.test.js`*
 

@@ -1,6 +1,6 @@
 # Module 03: Site Settings
 
-Run on 2026-12-22 19:08:52 · Result: **ALL PASSED**
+Run on 2026-12-22 19:50:19 · Result: **ALL PASSED**
 
 | Type | Executed | Passed | Failed |
 |---|---:|---:|---:|
@@ -21,7 +21,7 @@ Each test runs against the real application on a fresh copy of the sample data.
 
 **Expected result:** Invalid values refused (400). New name shows for everyone. 12 bills of Rs 3,000 due on the 5th are created; generating again creates none.
 
-**Actual result:** ✅ PASS (126 ms)
+**Actual result:** ✅ PASS (124 ms)
 
 *Test file: `test/app.test.js`*
 
@@ -36,7 +36,7 @@ Each test runs against the real application on a fresh copy of the sample data.
 
 **Expected result:** Invalid values refused (400). Password is stored but returned blank with "password set". Blank password keeps the saved one; test email is delivered with the saved login. Secretary is refused (403).
 
-**Actual result:** ✅ PASS (340 ms)
+**Actual result:** ✅ PASS (359 ms)
 
 *Test file: `test/payments.test.js`*
 
@@ -49,7 +49,7 @@ Each test runs against the real application on a fresh copy of the sample data.
 
 **Expected result:** Sending fails with an actionable 530/535 authentication message and never reveals encoded credentials (502).
 
-**Actual result:** ✅ PASS (139 ms)
+**Actual result:** ✅ PASS (121 ms)
 
 *Test file: `test/payments.test.js`*
 
@@ -63,7 +63,7 @@ Each test runs against the real application on a fresh copy of the sample data.
 
 **Expected result:** The stored value is AES-256-GCM ciphertext ("enc:v1:...") and does not contain the password. A plain-text password is encrypted when the app starts. With the wrong key the password counts as not set, so Admin must enter it again; nothing crashes.
 
-**Actual result:** ✅ PASS (694 ms)
+**Actual result:** ✅ PASS (601 ms)
 
 *Test file: `test/payments.test.js`*
 

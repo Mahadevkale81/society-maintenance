@@ -1,6 +1,6 @@
 # Module 08: Automatic Reminders
 
-Run on 2026-12-22 19:08:52 · Result: **ALL PASSED**
+Run on 2026-12-22 19:50:19 · Result: **ALL PASSED**
 
 | Type | Executed | Passed | Failed |
 |---|---:|---:|---:|
@@ -19,7 +19,7 @@ Each test runs against the real application on a fresh copy of the sample data.
 
 **Expected result:** No reminders are sent.
 
-**Actual result:** ✅ PASS (395 ms)
+**Actual result:** ✅ PASS (421 ms)
 
 *Test file: `test/features.test.js`*
 
@@ -33,7 +33,7 @@ Each test runs against the real application on a fresh copy of the sample data.
 
 **Expected result:** 1 monthly reminder (unpaid member, Rs 2,500 for Apr 2030 due 10 Apr) and 2 six-monthly reminders (Rs 15,000 for Apr-Sep; Rs 10,000 for the partly paid member). Paid and inactive members get none. Runs only once per month.
 
-**Actual result:** ✅ PASS (411 ms)
+**Actual result:** ✅ PASS (355 ms)
 
 *Test file: `test/features.test.js`*
 
@@ -45,7 +45,7 @@ Each test runs against the real application on a fresh copy of the sample data.
 
 **Expected result:** May and September: monthly only. 8 October: monthly and 6-monthly (Oct 2030 - Mar 2031) for all three 6-monthly members.
 
-**Actual result:** ✅ PASS (410 ms)
+**Actual result:** ✅ PASS (382 ms)
 
 *Test file: `test/features.test.js`*
 
@@ -59,7 +59,7 @@ Each test runs against the real application on a fresh copy of the sample data.
 
 **Expected result:** a103 sees an automatic monthly reminder; a101 does not. The log shows it with sender "Automatic".
 
-**Actual result:** ✅ PASS (357 ms)
+**Actual result:** ✅ PASS (298 ms)
 
 *Test file: `test/features.test.js`*
 

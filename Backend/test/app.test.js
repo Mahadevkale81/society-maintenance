@@ -660,3 +660,85 @@ tc({
   const formPost = await fetch(`${base}/api/login`, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: 'username=admin&password=test-admin-pw' });
   assert.equal(formPost.status, 415);
 });
+
+tc({
+  id: 'AUTH-07',
+  title: 'Repeated wrong passwords are paused; the session cookie is Secure when hosted on HTTPS',
+  steps: [
+    'Try to log in as secretary with a wrong password 10 times from one address',
+    'Try once more with the correct password',
+    'Log in as chairman (another username) from the same address',
+    'Start the app with COOKIE_SECURE and TRUST_PROXY (hosting set-up) and log in through two different forwarded addresses',
+  ],
+  expected: 'The 11th attempt is refused with 429 "Too many failed login attempts" even with the right password; other usernames are not affected. Behind HTTPS the cookie carries the Secure flag, and the pause is counted per forwarded client address.',
+}, async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'society-limit-'));
+  const dbFile = path.join(dir, 'limit.db');
+  const db = openDb(dbFile);
+  seed(db, TEST_PASSWORDS);
+  db.close();
+  const hosted = createApp({ dbFile, secretKey: TEST_SECRET_KEY, cookieSecure: true, trustProxy: true });
+  await new Promise((resolve) => hosted.listen(0, '127.0.0.1', resolve));
+  const url = `http://127.0.0.1:${hosted.address().port}/api/login`;
+  const login = (username, password, ip) => fetch(url, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-forwarded-for': `203.0.113.9, ${ip}` },
+    body: JSON.stringify({ username, password }),
+  });
+  try {
+    for (let i = 0; i < 10; i++) assert.equal((await login('secretary', 'wrong-pass', '198.51.100.1')).status, 401);
+    const blocked = await login('secretary', TEST_PASSWORDS.secretary, '198.51.100.1');
+    assert.equal(blocked.status, 429);
+    assert.match((await blocked.json()).error, /Too many failed login attempts/);
+
+    const other = await login('chairman', TEST_PASSWORDS.chairman, '198.51.100.1');
+    assert.equal(other.status, 200, 'another username is not affected');
+    assert.match(other.headers.get('set-cookie'), /; Secure/);
+    assert.match(other.headers.get('set-cookie'), /HttpOnly/);
+
+    const elsewhere = await login('secretary', TEST_PASSWORDS.secretary, '198.51.100.2');
+    assert.equal(elsewhere.status, 200, 'the pause applies to the address that failed');
+  } finally {
+    await new Promise((resolve) => hosted.close(resolve));
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+  // Running locally (default): no Secure flag, so the cookie still works on http://127.0.0.1.
+  const local = await fetch(`${base}/api/login`, {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username: 'admin', password: TEST_PASSWORDS.admin }),
+  });
+  assert.doesNotMatch(local.headers.get('set-cookie'), /Secure/);
+});
+
+tc({
+  id: 'AUTH-08',
+  title: 'First start on a hosting service creates an empty database with only one Admin',
+  steps: [
+    'Create the first database with a too-short ADMIN_INITIAL_PASSWORD',
+    'Create it with a valid password, start the app and log in as that Admin',
+    'Try to create it again over the existing database',
+  ],
+  expected: 'A short password is refused. The new database has exactly one user (Admin), no bills, payments or expenses, and the Admin can log in. An existing database is never overwritten.',
+}, async () => {
+  const { createInitialDb } = require('../src/setup');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'society-setup-'));
+  const dbFile = path.join(dir, 'sub', 'society.db');
+  assert.throws(() => createInitialDb(dbFile, { password: 'short' }), /10-128/);
+  assert.equal(fs.existsSync(dbFile), false);
+  createInitialDb(dbFile, { username: 'owner', password: 'First-Admin-Pass-1' });
+  const fresh = createApp({ dbFile, secretKey: TEST_SECRET_KEY });
+  await new Promise((resolve) => fresh.listen(0, '127.0.0.1', resolve));
+  try {
+    const counts = fresh.db.prepare(`SELECT (SELECT count(*) FROM users) AS users, (SELECT count(*) FROM dues) AS dues,
+      (SELECT count(*) FROM payments) AS payments, (SELECT count(*) FROM expenses) AS expenses`).get();
+    assert.deepEqual({ ...counts }, { users: 1, dues: 0, payments: 0, expenses: 0 });
+    const res = await fetch(`http://127.0.0.1:${fresh.address().port}/api/login`, {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username: 'owner', password: 'First-Admin-Pass-1' }),
+    });
+    assert.equal(res.status, 200);
+    assert.equal((await res.json()).user.role, 'admin');
+  } finally {
+    await new Promise((resolve) => fresh.close(resolve));
+  }
+  assert.throws(() => createInitialDb(dbFile, { password: 'Another-Pass-123' }), /already exists/);
+  fs.rmSync(dir, { recursive: true, force: true });
+});

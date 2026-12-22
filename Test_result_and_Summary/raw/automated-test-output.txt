@@ -1,7 +1,7 @@
-✔ AUTH-01 Login rejects a wrong password and works for every role (494.2935ms)
-✔ AUTH-02 Requests without logging in are refused (14.6314ms)
-✔ AUTH-03 Each role can only reach its own areas (428.9741ms)
-✔ AUTH-05 Users can change their own password and other sessions are invalidated (727.5166ms)
+✔ AUTH-01 Login rejects a wrong password and works for every role (530.8718ms)
+✔ AUTH-02 Requests without logging in are refused (11.7366ms)
+✔ AUTH-03 Each role can only reach its own areas (374.7266ms)
+✔ AUTH-05 Users can change their own password and other sessions are invalidated (666.4768ms)
 Could not send password recovery email: Error: connect ECONNREFUSED 127.0.0.1:1
     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1705:16) {
   errno: -4078,
@@ -10,42 +10,44 @@ Could not send password recovery email: Error: connect ECONNREFUSED 127.0.0.1:1
   address: '127.0.0.1',
   port: 1
 }
-✔ AUTH-06 Forgot password sends a one-time code to the registered email (537.5954ms)
-✔ BILL-01 Member sees only their own bills with the correct pending amount (131.4764ms)
-✔ BILL-02 Recording a payment reduces the pending amount; overpayment is refused (94.371ms)
-✔ BILL-03 Recording a payment requires the UTR / UPI transaction / cheque number for that mode (82.7436ms)
-✔ BILL-04 Chairman and Secretary are residents with their own flat, bills, receipts and notices (181.527ms)
-✔ REM-01 Defaulter list, group reminder and one-to-one reminder reach the right people (166.0587ms)
-✔ REM-02 Paying all overdue bills removes a member from the defaulter list (63.5237ms)
-✔ FIN-01 Financial health figures are consistent and a published report reaches residents (166.1091ms)
-✔ EXP-01 Expenses record who was paid and the UTR / cheque / cash memo number (78.6409ms)
-✔ USR-01 Admin creates, deactivates and resets users; duplicates and self-lockout are prevented (251.9638ms)
-✔ SET-01 Site settings drive generated bills; invalid settings are refused (125.9543ms)
-✔ AUTH-04 Web page is served and unsafe requests are blocked (13.9088ms)
-✔ AUTO-01 No automatic reminder before the 5th of the month (395.251ms)
-✔ AUTO-02 On 5 April, monthly and 6-monthly members who have not paid get reminders (411.2753ms)
-✔ AUTO-03 6-monthly reminders only in April and October; a missed 5th is caught up later that month (410.3865ms)
-✔ AUTO-04 Automatic reminders appear in the member's Notices and in the Reminder Log as automatic (356.885ms)
-✔ USR-02 Admin sets each resident's payment option (monthly / 6-monthly) (98.4639ms)
-✔ FIN-02 Published reports never show 100% collection while bills are pending (65.9206ms)
-✔ RCT-01 Member sees their receipts and downloads a valid PDF (73.9001ms)
-✔ RCT-02 PDF receipt shows the UTR number, UPI transaction number or cheque number for the payment mode (81.1006ms)
-✔ RCT-03 Receipt access: members only their own; Chairman/Secretary any; Admin none (364.3649ms)
-✔ RCT-04 A newly recorded payment gets a receipt showing the amount, cheque number and remaining balance (145.1675ms)
-✔ SET-02 Admin saves bank account and email settings; the email password is never shown (340.3822ms)
-✔ SET-04 The email (SMTP) password is stored encrypted in the database (694.0509ms)
-✔ SET-03 Test email diagnoses SMTP authentication failures without exposing credentials (139.3485ms)
-✔ ONL-01 Member pays by net banking: details are checked, status shows verification in progress, Secretary is emailed (381.194ms)
-✔ ONL-02 Secretary confirms the transfer: bill becomes Paid and the receipt appears for everyone (294.5758ms)
-✔ ONL-03 Secretary rejects a transfer with a reason; member sees it and can submit again (177.4222ms)
-✔ ONL-04 Secretary's own transfer is emailed to the Chairman, and only the Chairman can verify it (251.4846ms)
-✔ ONL-05 Sample pending transfer from B-101 is waiting for verification (76.4421ms)
-✔ ONL-06 Without email settings the status says so; without bank details members cannot pay (222.1059ms)
-ℹ tests 35
+✔ AUTH-06 Forgot password sends a one-time code to the registered email (602.0215ms)
+✔ BILL-01 Member sees only their own bills with the correct pending amount (157.147ms)
+✔ BILL-02 Recording a payment reduces the pending amount; overpayment is refused (98.7828ms)
+✔ BILL-03 Recording a payment requires the UTR / UPI transaction / cheque number for that mode (80.5305ms)
+✔ BILL-04 Chairman and Secretary are residents with their own flat, bills, receipts and notices (175.1426ms)
+✔ REM-01 Defaulter list, group reminder and one-to-one reminder reach the right people (165.9171ms)
+✔ REM-02 Paying all overdue bills removes a member from the defaulter list (66.4611ms)
+✔ FIN-01 Financial health figures are consistent and a published report reaches residents (166.2447ms)
+✔ EXP-01 Expenses record who was paid and the UTR / cheque / cash memo number (84.4468ms)
+✔ USR-01 Admin creates, deactivates and resets users; duplicates and self-lockout are prevented (359.44ms)
+✔ SET-01 Site settings drive generated bills; invalid settings are refused (124.1716ms)
+✔ AUTH-04 Web page is served and unsafe requests are blocked (36.7452ms)
+✔ AUTH-07 Repeated wrong passwords are paused; the session cookie is Secure when hosted on HTTPS (978.8041ms)
+✔ AUTH-08 First start on a hosting service creates an empty database with only one Admin (260.3536ms)
+✔ AUTO-01 No automatic reminder before the 5th of the month (421.1726ms)
+✔ AUTO-02 On 5 April, monthly and 6-monthly members who have not paid get reminders (354.5863ms)
+✔ AUTO-03 6-monthly reminders only in April and October; a missed 5th is caught up later that month (381.5602ms)
+✔ AUTO-04 Automatic reminders appear in the member's Notices and in the Reminder Log as automatic (297.8902ms)
+✔ USR-02 Admin sets each resident's payment option (monthly / 6-monthly) (104.5908ms)
+✔ FIN-02 Published reports never show 100% collection while bills are pending (78.8087ms)
+✔ RCT-01 Member sees their receipts and downloads a valid PDF (85.6251ms)
+✔ RCT-02 PDF receipt shows the UTR number, UPI transaction number or cheque number for the payment mode (99.3277ms)
+✔ RCT-03 Receipt access: members only their own; Chairman/Secretary any; Admin none (415.4139ms)
+✔ RCT-04 A newly recorded payment gets a receipt showing the amount, cheque number and remaining balance (178.5424ms)
+✔ SET-02 Admin saves bank account and email settings; the email password is never shown (359.4647ms)
+✔ SET-04 The email (SMTP) password is stored encrypted in the database (601.2357ms)
+✔ SET-03 Test email diagnoses SMTP authentication failures without exposing credentials (121.3135ms)
+✔ ONL-01 Member pays by net banking: details are checked, status shows verification in progress, Secretary is emailed (350.1152ms)
+✔ ONL-02 Secretary confirms the transfer: bill becomes Paid and the receipt appears for everyone (334.7894ms)
+✔ ONL-03 Secretary rejects a transfer with a reason; member sees it and can submit again (197.9142ms)
+✔ ONL-04 Secretary's own transfer is emailed to the Chairman, and only the Chairman can verify it (273.2466ms)
+✔ ONL-05 Sample pending transfer from B-101 is waiting for verification (82.9939ms)
+✔ ONL-06 Without email settings the status says so; without bank details members cannot pay (254.0874ms)
+ℹ tests 37
 ℹ suites 0
-ℹ pass 35
+ℹ pass 37
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 4232.2666
+ℹ duration_ms 5896.365

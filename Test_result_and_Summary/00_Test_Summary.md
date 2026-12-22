@@ -4,8 +4,8 @@
 
 | | |
 |---|---|
-| Run started | 2026-12-22 19:08:52 |
-| Run finished | 2026-12-22 19:09:19 |
+| Run started | 2026-12-22 19:50:19 |
+| Run finished | 2026-12-22 19:50:48 |
 | Node.js | v25.9.0 |
 | Operating system | Windows_NT 10.0.26300 |
 | Browser for browser checks | msedge.exe |
@@ -15,15 +15,15 @@
 
 | Type | Executed | Passed | Failed |
 |---|---:|---:|---:|
-| Automated test cases | 35 | 35 | 0 |
+| Automated test cases | 37 | 37 | 0 |
 | Browser checks | 83 | 83 | 0 |
-| **Total** | **118** | **118** | **0** |
+| **Total** | **120** | **120** | **0** |
 
 ## Results by module
 
 | # | Module | Automated (pass/total) | Browser (pass/total) | Result | Details |
 |---|---|---:|---:|---|---|
-| 01 | Login & Access Control | 6/6 | 10/10 | ✅ PASS | [01_Login_and_Access_Control.md](01_Login_and_Access_Control.md) |
+| 01 | Login & Access Control | 8/8 | 10/10 | ✅ PASS | [01_Login_and_Access_Control.md](01_Login_and_Access_Control.md) |
 | 02 | User Management | 2/2 | 4/4 | ✅ PASS | [02_User_Management.md](02_User_Management.md) |
 | 03 | Site Settings | 4/4 | 4/4 | ✅ PASS | [03_Site_Settings.md](03_Site_Settings.md) |
 | 04 | Maintenance Bills & Payments | 4/4 | 15/15 | ✅ PASS | [04_Maintenance_Bills_and_Payments.md](04_Maintenance_Bills_and_Payments.md) |

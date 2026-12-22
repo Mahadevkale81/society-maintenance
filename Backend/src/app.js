@@ -114,9 +114,21 @@ function publicSettings(s) {
   return { society_name: s.society_name, society_address: s.society_address, currency_symbol: s.currency_symbol };
 }
 
+// Failed logins allowed per client address + username before a pause.
+const LOGIN_MAX_FAILURES = 10;
+const LOGIN_WINDOW_MS = 15 * 60 * 1000;
+
 // secretKey: 32-byte key (Buffer or base64) that encrypts the SMTP password in the database;
 // defaults to SETTINGS_ENCRYPTION_KEY from the environment.
-function createApp({ dbFile, secretKey = process.env[secrets.KEY_ENV] }) {
+// cookieSecure: add the Secure flag to the session cookie (set COOKIE_SECURE=true behind HTTPS).
+// trustProxy: take the client address from X-Forwarded-For (set TRUST_PROXY=true behind a hosting proxy).
+function createApp({
+  dbFile,
+  secretKey = process.env[secrets.KEY_ENV],
+  cookieSecure = process.env.COOKIE_SECURE === 'true',
+  trustProxy = process.env.TRUST_PROXY === 'true',
+}) {
+  const cookieFlags = `HttpOnly; SameSite=Strict; Path=/${cookieSecure ? '; Secure' : ''}`;
   if (!secretKey) throw new Error(`${secrets.KEY_ENV} is not set (server.js creates it in Backend/.env)`);
   const key = Buffer.isBuffer(secretKey) ? secretKey : secrets.parseKey(secretKey);
   const db = openDb(dbFile);
@@ -145,15 +157,42 @@ function createApp({ dbFile, secretKey = process.env[secrets.KEY_ENV] }) {
   };
 
   // ---------- Authentication ----------
-  route('POST', '/api/login', null, ({ body, res }) => {
+  // Brute-force protection: after LOGIN_MAX_FAILURES wrong passwords for one username from one
+  // address, further attempts are refused until LOGIN_WINDOW_MS has passed since the first failure.
+  const loginFailures = new Map();
+  function clientAddress(req) {
+    if (trustProxy) {
+      // The hosting proxy appends the real client address, so the last entry cannot be forged.
+      const forwarded = String(req.headers['x-forwarded-for'] || '').split(',').map((s) => s.trim()).filter(Boolean);
+      if (forwarded.length) return forwarded[forwarded.length - 1];
+    }
+    return req.socket.remoteAddress || '';
+  }
+
+  route('POST', '/api/login', null, ({ req, body, res }) => {
     const username = text(body, 'username', { required: true, max: 64, label: 'Username' });
     const password = typeof body.password === 'string' ? body.password : '';
+    const now = Date.now();
+    const attemptKey = `${clientAddress(req)}|${username.toLowerCase()}`;
+    const failed = loginFailures.get(attemptKey);
+    if (failed && now - failed.first >= LOGIN_WINDOW_MS) loginFailures.delete(attemptKey);
+    else if (failed && failed.count >= LOGIN_MAX_FAILURES) {
+      const minutes = Math.ceil((failed.first + LOGIN_WINDOW_MS - now) / 60000);
+      throw new HttpError(429, `Too many failed login attempts. Try again in ${minutes} minute${minutes === 1 ? '' : 's'}.`);
+    }
     const user = db.prepare('SELECT * FROM users WHERE username = ?').get(username);
     if (!user || !user.active || !auth.verifyPassword(password, user.password_hash)) {
+      if (loginFailures.size > 10000) {
+        for (const [k, v] of loginFailures) if (now - v.first >= LOGIN_WINDOW_MS) loginFailures.delete(k);
+      }
+      const entry = loginFailures.get(attemptKey) || { count: 0, first: now };
+      entry.count += 1;
+      loginFailures.set(attemptKey, entry);
       throw new HttpError(401, 'Invalid username or password');
     }
+    loginFailures.delete(attemptKey);
     const { token, maxAge } = auth.createSession(db, user.id);
-    res.setHeader('Set-Cookie', `sid=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${maxAge}`);
+    res.setHeader('Set-Cookie', `sid=${token}; ${cookieFlags}; Max-Age=${maxAge}`);
     return { user: publicUser(user), settings: publicSettings(getSettings(db)) };
   });
 
@@ -235,7 +274,7 @@ function createApp({ dbFile, secretKey = process.env[secrets.KEY_ENV] }) {
 
   route('POST', '/api/logout', null, ({ req, res }) => {
     auth.destroySession(db, parseCookies(req.headers.cookie).sid);
-    res.setHeader('Set-Cookie', 'sid=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0');
+    res.setHeader('Set-Cookie', `sid=; ${cookieFlags}; Max-Age=0`);
     return { ok: true };
   });
 

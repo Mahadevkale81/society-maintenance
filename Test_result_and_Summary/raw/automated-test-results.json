@@ -4,7 +4,7 @@
     "name": "AUTH-01 Login rejects a wrong password and works for every role",
     "file": "testcase.js",
     "status": "PASS",
-    "duration_ms": 494,
+    "duration_ms": 531,
     "error": null
   },
   {
@@ -12,7 +12,7 @@
     "name": "AUTH-02 Requests without logging in are refused",
     "file": "testcase.js",
     "status": "PASS",
-    "duration_ms": 15,
+    "duration_ms": 12,
     "error": null
   },
   {
@@ -20,7 +20,7 @@
     "name": "AUTH-03 Each role can only reach its own areas",
     "file": "testcase.js",
     "status": "PASS",
-    "duration_ms": 429,
+    "duration_ms": 375,
     "error": null
   },
   {
@@ -28,7 +28,7 @@
     "name": "AUTH-05 Users can change their own password and other sessions are invalidated",
     "file": "testcase.js",
     "status": "PASS",
-    "duration_ms": 728,
+    "duration_ms": 666,
     "error": null
   },
   {
@@ -36,7 +36,7 @@
     "name": "AUTH-06 Forgot password sends a one-time code to the registered email",
     "file": "testcase.js",
     "status": "PASS",
-    "duration_ms": 538,
+    "duration_ms": 602,
     "error": null
   },
   {
@@ -44,7 +44,7 @@
     "name": "BILL-01 Member sees only their own bills with the correct pending amount",
     "file": "testcase.js",
     "status": "PASS",
-    "duration_ms": 131,
+    "duration_ms": 157,
     "error": null
   },
   {
@@ -52,7 +52,7 @@
     "name": "BILL-02 Recording a payment reduces the pending amount; overpayment is refused",
     "file": "testcase.js",
     "status": "PASS",
-    "duration_ms": 94,
+    "duration_ms": 99,
     "error": null
   },
   {
@@ -60,7 +60,7 @@
     "name": "BILL-03 Recording a payment requires the UTR / UPI transaction / cheque number for that mode",
     "file": "testcase.js",
     "status": "PASS",
-    "duration_ms": 83,
+    "duration_ms": 81,
     "error": null
   },
   {
@@ -68,7 +68,7 @@
     "name": "BILL-04 Chairman and Secretary are residents with their own flat, bills, receipts and notices",
     "file": "testcase.js",
     "status": "PASS",
-    "duration_ms": 182,
+    "duration_ms": 175,
     "error": null
   },
   {
@@ -84,7 +84,7 @@
     "name": "REM-02 Paying all overdue bills removes a member from the defaulter list",
     "file": "testcase.js",
     "status": "PASS",
-    "duration_ms": 64,
+    "duration_ms": 66,
     "error": null
   },
   {
@@ -100,7 +100,7 @@
     "name": "EXP-01 Expenses record who was paid and the UTR / cheque / cash memo number",
     "file": "testcase.js",
     "status": "PASS",
-    "duration_ms": 79,
+    "duration_ms": 84,
     "error": null
   },
   {
@@ -108,7 +108,7 @@
     "name": "USR-01 Admin creates, deactivates and resets users; duplicates and self-lockout are prevented",
     "file": "testcase.js",
     "status": "PASS",
-    "duration_ms": 252,
+    "duration_ms": 359,
     "error": null
   },
   {
@@ -116,7 +116,7 @@
     "name": "SET-01 Site settings drive generated bills; invalid settings are refused",
     "file": "testcase.js",
     "status": "PASS",
-    "duration_ms": 126,
+    "duration_ms": 124,
     "error": null
   },
   {
@@ -124,7 +124,23 @@
     "name": "AUTH-04 Web page is served and unsafe requests are blocked",
     "file": "testcase.js",
     "status": "PASS",
-    "duration_ms": 14,
+    "duration_ms": 37,
+    "error": null
+  },
+  {
+    "id": "AUTH-07",
+    "name": "AUTH-07 Repeated wrong passwords are paused; the session cookie is Secure when hosted on HTTPS",
+    "file": "testcase.js",
+    "status": "PASS",
+    "duration_ms": 979,
+    "error": null
+  },
+  {
+    "id": "AUTH-08",
+    "name": "AUTH-08 First start on a hosting service creates an empty database with only one Admin",
+    "file": "testcase.js",
+    "status": "PASS",
+    "duration_ms": 260,
     "error": null
   },
   {
@@ -132,7 +148,7 @@
     "name": "AUTO-01 No automatic reminder before the 5th of the month",
     "file": "testcase.js",
     "status": "PASS",
-    "duration_ms": 395,
+    "duration_ms": 421,
     "error": null
   },
   {
@@ -140,7 +156,7 @@
     "name": "AUTO-02 On 5 April, monthly and 6-monthly members who have not paid get reminders",
     "file": "testcase.js",
     "status": "PASS",
-    "duration_ms": 411,
+    "duration_ms": 355,
     "error": null
   },
   {
@@ -148,7 +164,7 @@
     "name": "AUTO-03 6-monthly reminders only in April and October; a missed 5th is caught up later that month",
     "file": "testcase.js",
     "status": "PASS",
-    "duration_ms": 410,
+    "duration_ms": 382,
     "error": null
   },
   {
@@ -156,7 +172,7 @@
     "name": "AUTO-04 Automatic reminders appear in the member's Notices and in the Reminder Log as automatic",
     "file": "testcase.js",
     "status": "PASS",
-    "duration_ms": 357,
+    "duration_ms": 298,
     "error": null
   },
   {
@@ -164,7 +180,7 @@
     "name": "USR-02 Admin sets each resident's payment option (monthly / 6-monthly)",
     "file": "testcase.js",
     "status": "PASS",
-    "duration_ms": 98,
+    "duration_ms": 105,
     "error": null
   },
   {
@@ -172,7 +188,7 @@
     "name": "FIN-02 Published reports never show 100% collection while bills are pending",
     "file": "testcase.js",
     "status": "PASS",
-    "duration_ms": 66,
+    "duration_ms": 79,
     "error": null
   },
   {
@@ -180,7 +196,7 @@
     "name": "RCT-01 Member sees their receipts and downloads a valid PDF",
     "file": "testcase.js",
     "status": "PASS",
-    "duration_ms": 74,
+    "duration_ms": 86,
     "error": null
   },
   {
@@ -188,7 +204,7 @@
     "name": "RCT-02 PDF receipt shows the UTR number, UPI transaction number or cheque number for the payment mode",
     "file": "testcase.js",
     "status": "PASS",
-    "duration_ms": 81,
+    "duration_ms": 99,
     "error": null
   },
   {
@@ -196,7 +212,7 @@
     "name": "RCT-03 Receipt access: members only their own; Chairman/Secretary any; Admin none",
     "file": "testcase.js",
     "status": "PASS",
-    "duration_ms": 364,
+    "duration_ms": 415,
     "error": null
   },
   {
@@ -204,7 +220,7 @@
     "name": "RCT-04 A newly recorded payment gets a receipt showing the amount, cheque number and remaining balance",
     "file": "testcase.js",
     "status": "PASS",
-    "duration_ms": 145,
+    "duration_ms": 179,
     "error": null
   },
   {
@@ -212,7 +228,7 @@
     "name": "SET-02 Admin saves bank account and email settings; the email password is never shown",
     "file": "testcase.js",
     "status": "PASS",
-    "duration_ms": 340,
+    "duration_ms": 359,
     "error": null
   },
   {
@@ -220,7 +236,7 @@
     "name": "SET-04 The email (SMTP) password is stored encrypted in the database",
     "file": "testcase.js",
     "status": "PASS",
-    "duration_ms": 694,
+    "duration_ms": 601,
     "error": null
   },
   {
@@ -228,7 +244,7 @@
     "name": "SET-03 Test email diagnoses SMTP authentication failures without exposing credentials",
     "file": "testcase.js",
     "status": "PASS",
-    "duration_ms": 139,
+    "duration_ms": 121,
     "error": null
   },
   {
@@ -236,7 +252,7 @@
     "name": "ONL-01 Member pays by net banking: details are checked, status shows verification in progress, Secretary is emailed",
     "file": "testcase.js",
     "status": "PASS",
-    "duration_ms": 381,
+    "duration_ms": 350,
     "error": null
   },
   {
@@ -244,7 +260,7 @@
     "name": "ONL-02 Secretary confirms the transfer: bill becomes Paid and the receipt appears for everyone",
     "file": "testcase.js",
     "status": "PASS",
-    "duration_ms": 295,
+    "duration_ms": 335,
     "error": null
   },
   {
@@ -252,7 +268,7 @@
     "name": "ONL-03 Secretary rejects a transfer with a reason; member sees it and can submit again",
     "file": "testcase.js",
     "status": "PASS",
-    "duration_ms": 177,
+    "duration_ms": 198,
     "error": null
   },
   {
@@ -260,7 +276,7 @@
     "name": "ONL-04 Secretary's own transfer is emailed to the Chairman, and only the Chairman can verify it",
     "file": "testcase.js",
     "status": "PASS",
-    "duration_ms": 251,
+    "duration_ms": 273,
     "error": null
   },
   {
@@ -268,7 +284,7 @@
     "name": "ONL-05 Sample pending transfer from B-101 is waiting for verification",
     "file": "testcase.js",
     "status": "PASS",
-    "duration_ms": 76,
+    "duration_ms": 83,
     "error": null
   },
   {
@@ -276,7 +292,7 @@
     "name": "ONL-06 Without email settings the status says so; without bank details members cannot pay",
     "file": "testcase.js",
     "status": "PASS",
-    "duration_ms": 222,
+    "duration_ms": 254,
     "error": null
   }
 ]

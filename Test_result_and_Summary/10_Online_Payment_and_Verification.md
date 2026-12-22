@@ -1,6 +1,6 @@
 # Module 10: Online Payment & Verification
 
-Run on 2026-12-22 19:08:52 · Result: **ALL PASSED**
+Run on 2026-12-22 19:50:19 · Result: **ALL PASSED**
 
 | Type | Executed | Passed | Failed |
 |---|---:|---:|---:|
@@ -23,7 +23,7 @@ Each test runs against the real application on a fresh copy of the sample data.
 
 **Expected result:** Invalid submissions refused. Valid one saved (UTR in capitals) with status pending; bill shows "verification in progress" and is not marked paid. Duplicate bill / UTR refused (409). Secretary gets an email with flat and UTR. The bill is not counted as overdue.
 
-**Actual result:** ✅ PASS (381 ms)
+**Actual result:** ✅ PASS (350 ms)
 
 *Test file: `test/payments.test.js`*
 
@@ -38,7 +38,7 @@ Each test runs against the real application on a fresh copy of the sample data.
 
 **Expected result:** Member/Admin refused (403). Confirmation creates receipt R-xxxxxx, marks the bill Paid; second confirm refused (409). The payment is first in both committee members' records with UTR and "verified". The member can download the online payment's receipt as a PDF file showing Bank Transfer and the UTR.
 
-**Actual result:** ✅ PASS (295 ms)
+**Actual result:** ✅ PASS (335 ms)
 
 *Test file: `test/payments.test.js`*
 
@@ -52,7 +52,7 @@ Each test runs against the real application on a fresh copy of the sample data.
 
 **Expected result:** Reason is required (400). Rejected status and reason visible to member; bill is no longer "in verification" and not paid; resubmission is accepted.
 
-**Actual result:** ✅ PASS (177 ms)
+**Actual result:** ✅ PASS (198 ms)
 
 *Test file: `test/payments.test.js`*
 
@@ -66,7 +66,7 @@ Each test runs against the real application on a fresh copy of the sample data.
 
 **Expected result:** Email goes to the Chairman. Secretary is refused (403). Chairman's confirmation marks the Secretary's bill Paid.
 
-**Actual result:** ✅ PASS (251 ms)
+**Actual result:** ✅ PASS (273 ms)
 
 *Test file: `test/payments.test.js`*
 
@@ -78,7 +78,7 @@ Each test runs against the real application on a fresh copy of the sample data.
 
 **Expected result:** B-101's transfer with UTR UTR2026101200001 is listed as waiting.
 
-**Actual result:** ✅ PASS (76 ms)
+**Actual result:** ✅ PASS (83 ms)
 
 *Test file: `test/payments.test.js`*
 
@@ -91,7 +91,7 @@ Each test runs against the real application on a fresh copy of the sample data.
 
 **Expected result:** Submission shows "Email not set up". Without bank details the Pay information is empty and payment is refused (400).
 
-**Actual result:** ✅ PASS (222 ms)
+**Actual result:** ✅ PASS (254 ms)
 
 *Test file: `test/payments.test.js`*
 

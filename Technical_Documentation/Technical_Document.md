@@ -211,7 +211,9 @@ All routes are in [src/app.js](../Backend/src/app.js). "Resident" means Member, 
 | Page injection (XSS) | The web page builds all content with DOM text nodes, not HTML strings | [public/app.js:7-24](../Frontend/app.js#L7) |
 | File access | Static files limited to the `public/` folder | [src/app.js:91-94](../Backend/src/app.js#L91) |
 | Request size | Body limited to 1 MB | [src/app.js:65](../Backend/src/app.js#L65) |
-| Network exposure | Listens on 127.0.0.1 only, unless `HOST` is changed | [server.js:8](../Backend/server.js#L8) |
+| Network exposure | Listens on 127.0.0.1 only, unless `HOST` is changed (the Render set-up uses `HOST=0.0.0.0`) | [server.js:13-15](../Backend/server.js#L13), [render.yaml](../render.yaml) |
+| Login attempts | After 10 wrong passwords for one username from one address, logins are refused (429) for 15 minutes; other users are not affected | [src/app.js:117-119](../Backend/src/app.js#L117), [src/app.js:159-197](../Backend/src/app.js#L159) |
+| Session cookie on HTTPS | `Secure` flag added when `COOKIE_SECURE=true` (set in the Render set-up) | [src/app.js:126-132](../Backend/src/app.js#L126) |
 | Admin lock-out | An Admin cannot remove their own admin role or deactivate themselves | [src/app.js:206-208](../Backend/src/app.js#L206) |
 | Email password | Never sent back to the browser | [src/app.js:318-324](../Backend/src/app.js#L318) |
 | Email password at rest | Stored encrypted with AES-256-GCM (`enc:v1:…`, random IV per save, tamper-checked). The key `SETTINGS_ENCRYPTION_KEY` lives in `Backend\.env`, not in the database or the repository, and is created on first start. A plain-text value from an older version is encrypted at start-up. | [src/secrets.js](../Backend/src/secrets.js), [src/app.js:118-139](../Backend/src/app.js#L118), [server.js:8-9](../Backend/server.js#L8) |
@@ -219,8 +221,8 @@ All routes are in [src/app.js](../Backend/src/app.js). "Resident" means Member, 
 
 Security gaps found:
 
-- **NOT FOUND:** HTTPS. The app speaks plain HTTP ([src/app.js:2](../Backend/src/app.js#L2), [src/app.js:674](../Backend/src/app.js#L674)), and the cookie has no `Secure` flag ([src/app.js:132](../Backend/src/app.js#L132)). This is only acceptable while it stays on 127.0.0.1.
-- **NOT FOUND:** limit on failed login attempts (brute-force protection).
+- **HTTPS comes from the hosting service.** The app itself speaks plain HTTP ([src/app.js:2](../Backend/src/app.js#L2)). On this computer that is acceptable because it listens on 127.0.0.1 only; on Render, HTTPS is provided in front of the app and the cookie gets the `Secure` flag ([render.yaml](../render.yaml)).
+- **Login-attempt limit is kept in memory:** it resets when the app restarts and is per app instance ([src/app.js:159-197](../Backend/src/app.js#L159)).
 - **Encryption key next to the data:** the email password is encrypted, but its key is in `Backend\.env` on the same computer ([src/secrets.js](../Backend/src/secrets.js)). A copy of the database alone does not reveal the password; a copy of both the database and `Backend\.env` does. Back up `Backend\.env` with the database: without the key the email password must be entered again.
 - **Session tokens are stored as-is** in `sessions.token` ([src/auth.js:24](../Backend/src/auth.js#L24)). A copy of the database file allows using a still-valid session.
 - **NOT FOUND:** encryption of the database file.
@@ -707,7 +709,7 @@ Each SOP lists the actual commands and screens; references show where the behavi
 3. Create the database with `npm run seed` ([README.md](../README.md)). This creates **sample** data ([src/seed.js:48-151](../Backend/src/seed.js#L48)).
 4. Start the app with `npm start` and open http://127.0.0.1:3000.
 
-**NOT FOUND:** a procedure or command to create an **empty** database with only one Admin user for real use. The server will not start without a database file ([server.js:11-14](../Backend/server.js#L11)), and `npm run seed` always adds sample users, bills and payments. Before going live, a clean set-up method must be added. In the meantime, sample users and data would have to be changed by hand.
+**Clean set-up for real use:** when the database file does not exist and `ADMIN_INITIAL_PASSWORD` is set (10-128 characters), the server creates an **empty** database with one Admin user (`ADMIN_USERNAME`, default `admin`) and no sample data ([server.js:18-28](../Backend/server.js#L18), [src/setup.js](../Backend/src/setup.js)). An existing database is never overwritten. The Admin then adds the Chairman, Secretary and members on the Users page. `npm run seed` (sample data) is for this computer only.
 
 ### SOP-02 — Start and stop the application
 
@@ -830,7 +832,7 @@ Everything marked NOT FOUND in this document, in one place:
 
 | # | Area | Not found | Section |
 |---|---|---|---|
-| 1 | Hosting | Internet hosting, domain, HTTPS | 1.4, 2.6 |
+| 1 | Hosting | Custom domain; backups of the hosted disk (Render set-up in [render.yaml](../render.yaml)) | 1.4, 2.6 |
 | 2 | Data correction | Edit/delete of payments, bills, expenses | 1.4, 5.8 |
 | 3 | Payments | Real payment gateway | 1.4 |
 | 4 | Messaging | SMS / WhatsApp | 1.4 |
