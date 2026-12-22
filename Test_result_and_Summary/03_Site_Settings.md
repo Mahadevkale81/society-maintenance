@@ -1,0 +1,66 @@
+# Module 03: Site Settings
+
+Run on 2026-12-22 18:28:14 · Result: **ALL PASSED**
+
+| Type | Executed | Passed | Failed |
+|---|---:|---:|---:|
+| Automated test cases | 3 | 3 | 0 |
+| Browser checks | 4 | 4 | 0 |
+
+## Automated test cases
+
+Each test runs against the real application on a fresh copy of the sample data.
+
+### SET-01 — Site settings drive generated bills; invalid settings are refused
+
+**Steps**
+
+1. Admin saves due day 31 and maintenance 0
+2. Admin saves maintenance Rs 3,000, due day 5, new society name
+3. Secretary generates next month's bills twice
+
+**Expected result:** Invalid values refused (400). New name shows for everyone. 12 bills of Rs 3,000 due on the 5th are created; generating again creates none.
+
+**Actual result:** ✅ PASS (125 ms)
+
+*Test file: `test/app.test.js`*
+
+### SET-02 — Admin saves bank account and email settings; the email password is never shown
+
+**Steps**
+
+1. Admin saves an invalid IFSC, an invalid account number, and an email server without sender
+2. Admin saves email server settings with a password
+3. Saves again with the password left blank, then sends a test email
+4. Secretary tries to open Settings
+
+**Expected result:** Invalid values refused (400). Password is stored but returned blank with "password set". Blank password keeps the saved one; test email is delivered with the saved login. Secretary is refused (403).
+
+**Actual result:** ✅ PASS (360 ms)
+
+*Test file: `test/payments.test.js`*
+
+### SET-03 — Test email diagnoses SMTP authentication failures without exposing credentials
+
+**Steps**
+
+1. Admin attempts Gmail SMTP with missing authentication
+2. Admin saves a wrong email password and sends a test email
+
+**Expected result:** Sending fails with an actionable 530/535 authentication message and never reveals encoded credentials (502).
+
+**Actual result:** ✅ PASS (111 ms)
+
+*Test file: `test/payments.test.js`*
+
+## Browser checks (end-to-end in a real browser)
+
+Performed by clicking through the actual web pages in headless Microsoft Edge.
+
+| ID | Check | Result |
+|---|---|---|
+| UI-SET-01 | Admin: "Site Settings" page opens without errors | ✅ PASS |
+| UI-SET-02 | Settings page has bank account and email sections | ✅ PASS |
+| UI-SET-03 | Test email without email setup gives a clear message | ✅ PASS |
+| UI-SET-04 | Admin saves settings | ✅ PASS |
+

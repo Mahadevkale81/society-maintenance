@@ -1,0 +1,586 @@
+{
+  "browser": "msedge.exe",
+  "results": [
+    {
+      "id": "UI-AUTH-01",
+      "module": "Login & Access Control",
+      "title": "Wrong password shows \"Invalid username or password\"",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-AUTH-02",
+      "module": "Login & Access Control",
+      "title": "Login page opens the forgot password form",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-AUTH-03",
+      "module": "Login & Access Control",
+      "title": "Forgot password explains when outgoing email is not configured",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-BILL-01",
+      "module": "Maintenance Bills & Payments",
+      "title": "Member: \"My Maintenance\" page opens without errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-AUTH-04",
+      "module": "Login & Access Control",
+      "title": "Signed-in users can open the password change form",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-AUTH-05",
+      "module": "Login & Access Control",
+      "title": "Password change form rejects mismatched confirmation",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-AUTH-06",
+      "module": "Login & Access Control",
+      "title": "Password change succeeds and keeps the current session active",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-AUTH-07",
+      "module": "Login & Access Control",
+      "title": "Password change restores the original test login",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-BILL-02",
+      "module": "Maintenance Bills & Payments",
+      "title": "Member dashboard shows total pending Rs 7,500",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-BILL-03",
+      "module": "Maintenance Bills & Payments",
+      "title": "Member dashboard shows the payment option (Monthly)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-FIN-01",
+      "module": "Financial Health & Published Reports",
+      "title": "Member dashboard shows the latest report published by the Chairman",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-FIN-02",
+      "module": "Financial Health & Published Reports",
+      "title": "Member menu has \"Financial Reports\"",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-FIN-03",
+      "module": "Financial Health & Published Reports",
+      "title": "Member received a notice for each published report",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-RCT-01",
+      "module": "Receipts",
+      "title": "Member \"My Receipts\" lists receipts",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-RCT-02",
+      "module": "Receipts",
+      "title": "\"Download PDF\" link downloads a PDF file",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-RCT-03",
+      "module": "Receipts",
+      "title": "UPI receipt PDF shows \"UPI transaction number\" and the number",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-RCT-04",
+      "module": "Receipts",
+      "title": "Cheque receipt PDF shows \"Cheque number\" and the 6-digit number",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-ONL-01",
+      "module": "Online Payment & Verification",
+      "title": "Pay dialog shows the society bank account and IFSC",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-ONL-02",
+      "module": "Online Payment & Verification",
+      "title": "Member submits a net banking transfer with its UTR",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-ONL-03",
+      "module": "Online Payment & Verification",
+      "title": "Bill shows \"Payment verification in progress\"",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-RCT-05",
+      "module": "Receipts",
+      "title": "Before verification, the online payment says \"Receipt available after verification\" (no download yet)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-REM-01",
+      "module": "Defaulters & Reminders",
+      "title": "Member: \"Notices & Reminders\" page opens without errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-AUTO-01",
+      "module": "Automatic Reminders",
+      "title": "Automatic reminder is shown in the member's Notices",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-FIN-04",
+      "module": "Financial Health & Published Reports",
+      "title": "Member: \"Financial Reports\" page opens without errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-AUTH-08",
+      "module": "Login & Access Control",
+      "title": "Member menu has only 3 items (no committee or admin pages)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-FIN-05",
+      "module": "Financial Health & Published Reports",
+      "title": "Secretary: \"Financial Health\" page opens without errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-ONL-04",
+      "module": "Online Payment & Verification",
+      "title": "Menu shows 2 payments waiting for verification",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-ONL-05",
+      "module": "Online Payment & Verification",
+      "title": "Secretary: \"Payment Verification\" page opens without errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-ONL-06",
+      "module": "Online Payment & Verification",
+      "title": "Secretary confirms the transfer; message gives the receipt number",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-ONL-07",
+      "module": "Online Payment & Verification",
+      "title": "Secretary rejects a transfer with a reason",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-ONL-08",
+      "module": "Online Payment & Verification",
+      "title": "Waiting count disappears when nothing is left to verify",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-ONL-09",
+      "module": "Online Payment & Verification",
+      "title": "\"Reviewed\" list has the receipt download for the confirmed transfer",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-RCT-06",
+      "module": "Receipts",
+      "title": "Receipt for the verified transfer shows \"UTR number\" and UIUTR0000001",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-FIN-06",
+      "module": "Financial Health & Published Reports",
+      "title": "Secretary: \"Financial Health\" page opens without errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-FIN-07",
+      "module": "Financial Health & Published Reports",
+      "title": "Financial Health shows the verified payment first in \"Latest payments & receipts\"",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-FIN-08",
+      "module": "Financial Health & Published Reports",
+      "title": "Publishing a report confirms that all residents were notified",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-BILL-04",
+      "module": "Maintenance Bills & Payments",
+      "title": "Secretary: \"Dues & Payments\" page opens without errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-BILL-05",
+      "module": "Maintenance Bills & Payments",
+      "title": "Record payment: choosing Cheque asks for a required \"Cheque number\"",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-BILL-06",
+      "module": "Maintenance Bills & Payments",
+      "title": "Record payment: for Cash the number is optional",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-BILL-07",
+      "module": "Maintenance Bills & Payments",
+      "title": "Secretary records a cheque payment with its number",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-BILL-08",
+      "module": "Maintenance Bills & Payments",
+      "title": "Recent payments shows the cheque number 700001",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-RCT-07",
+      "module": "Receipts",
+      "title": "Receipt for the recorded cheque payment shows \"Cheque number 700001\"",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-BILL-09",
+      "module": "Maintenance Bills & Payments",
+      "title": "Filtering bills by \"Overdue\" shows only overdue bills",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-EXP-01",
+      "module": "Expenses",
+      "title": "Secretary: \"Expenses\" page opens without errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-EXP-02",
+      "module": "Expenses",
+      "title": "Choosing Cash asks for the \"Cash memo number\"",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-EXP-03",
+      "module": "Expenses",
+      "title": "Cash expense saved with cash memo number CM/UI/001",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-EXP-04",
+      "module": "Expenses",
+      "title": "Security salary saved as Bank Transfer with UTR",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-EXP-05",
+      "module": "Expenses",
+      "title": "Expense list shows the cash memo number and UTR",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-EXP-06",
+      "module": "Expenses",
+      "title": "Cash entries are marked \"Original with Secretary\"",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-REM-02",
+      "module": "Defaulters & Reminders",
+      "title": "Secretary: \"Defaulters & Reminders\" page opens without errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-REM-03",
+      "module": "Defaulters & Reminders",
+      "title": "One-to-one reminder sent to a defaulter",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-REM-04",
+      "module": "Defaulters & Reminders",
+      "title": "Group reminder sent to all 12 residents",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-REM-05",
+      "module": "Defaulters & Reminders",
+      "title": "Secretary: \"Reminder Log\" page opens without errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-AUTO-02",
+      "module": "Automatic Reminders",
+      "title": "Reminder Log lists automatic reminders as \"Automatic\"",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-FIN-09",
+      "module": "Financial Health & Published Reports",
+      "title": "Secretary: \"Financial Reports\" page opens without errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-AUTH-09",
+      "module": "Login & Access Control",
+      "title": "Secretary menu has no admin pages",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-BILL-10",
+      "module": "Maintenance Bills & Payments",
+      "title": "Secretary: \"My Maintenance\" page opens without errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-BILL-11",
+      "module": "Maintenance Bills & Payments",
+      "title": "Secretary sees own flat B-201 under My Maintenance",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-FIN-10",
+      "module": "Financial Health & Published Reports",
+      "title": "Chairman: \"Financial Health\" page opens without errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-FIN-11",
+      "module": "Financial Health & Published Reports",
+      "title": "Chairman sees the payment the Secretary verified, without reloading data by hand",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-FIN-12",
+      "module": "Financial Health & Published Reports",
+      "title": "Financial Health has 3 labelled sections (period, money in/out, as of today)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-BILL-12",
+      "module": "Maintenance Bills & Payments",
+      "title": "Chairman: \"My Maintenance\" page opens without errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-BILL-13",
+      "module": "Maintenance Bills & Payments",
+      "title": "Chairman sees 6 bills for own flat A-201",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-FIN-13",
+      "module": "Financial Health & Published Reports",
+      "title": "Chairman: \"Financial Reports\" page opens without errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-BILL-14",
+      "module": "Maintenance Bills & Payments",
+      "title": "Member: \"My Maintenance\" page opens without errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-ONL-10",
+      "module": "Online Payment & Verification",
+      "title": "Member sees the confirmed transfer as \"Paid\"",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-RCT-08",
+      "module": "Receipts",
+      "title": "After verification, \"My Online Payments\" has a \"Download PDF\" link for the receipt",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-RCT-09",
+      "module": "Receipts",
+      "title": "Member downloads the online payment receipt: PDF with \"UTR number\" UIUTR0000001",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-RCT-10",
+      "module": "Receipts",
+      "title": "The same receipt number also appears in \"My Receipts\"",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-REM-06",
+      "module": "Defaulters & Reminders",
+      "title": "Member: \"Notices & Reminders\" page opens without errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-REM-07",
+      "module": "Defaulters & Reminders",
+      "title": "Member sees both personal and group notices",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-USR-01",
+      "module": "User Management",
+      "title": "Admin: \"Users\" page opens without errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-USR-02",
+      "module": "User Management",
+      "title": "Admin adds a member",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-USR-03",
+      "module": "User Management",
+      "title": "New member is saved with the 6-monthly payment option",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-USR-04",
+      "module": "User Management",
+      "title": "Admin deactivates the member",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-SET-01",
+      "module": "Site Settings",
+      "title": "Admin: \"Site Settings\" page opens without errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-SET-02",
+      "module": "Site Settings",
+      "title": "Settings page has bank account and email sections",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-SET-03",
+      "module": "Site Settings",
+      "title": "Test email without email setup gives a clear message",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-SET-04",
+      "module": "Site Settings",
+      "title": "Admin saves settings",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-AUTH-10",
+      "module": "Login & Access Control",
+      "title": "Admin menu has no finance pages",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-BILL-15",
+      "module": "Maintenance Bills & Payments",
+      "title": "Member (phone): \"My Maintenance\" page opens without errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-GEN-01",
+      "module": "Web Interface (General)",
+      "title": "Pages fit a 400px phone screen (no sideways scrolling)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "UI-GEN-02",
+      "module": "Web Interface (General)",
+      "title": "No JavaScript errors in the browser during all checks",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

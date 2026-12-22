@@ -1,0 +1,17 @@
+{
+  "name": "society-maintenance",
+  "version": "1.0.0",
+  "description": "Local society maintenance application",
+  "private": true,
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node scripts/seed.js",
+    "test": "node --test \"test/*.test.js\"",
+    "test:ui": "node scripts/ui-check.js",
+    "test:report": "node scripts/test-report.js"
+  }
+}

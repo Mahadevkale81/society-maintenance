@@ -1,0 +1,33 @@
+# --- Secrets: never commit ---
+.env
+.env.*
+!.env.example
+
+# Live database: holds the SMTP (email) password, bank details, users' emails and password hashes.
+# Recreate it with "npm run seed".
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+Backend/data/
+
+# Personal notes (may contain passwords)
+/Members can now download the receip.txt
+/The application is built and tested.txt
+/Appliction Deployment and hosting prompt.docx
+
+# Duplicate files kept only locally
+/Not Required/
+
+# Test-run scratch output
+Test_result_and_Summary/raw/catalog/
+
+# Tooling / OS
+node_modules/
+.vscode/
+.claude/
+*.log
+Thumbs.db
+desktop.ini
+.DS_Store

@@ -1,0 +1,103 @@
+erDiagram
+  auto_reminder_runs {
+    TEXT run_key PK
+    INTEGER sent "NOT NULL"
+    TEXT ran_at "NOT NULL"
+  }
+  dues {
+    INTEGER id PK
+    INTEGER user_id FK "NOT NULL"
+    TEXT period "NOT NULL"
+    INTEGER amount "NOT NULL"
+    TEXT due_date "NOT NULL"
+    TEXT created_at "NOT NULL"
+  }
+  expenses {
+    INTEGER id PK
+    TEXT spent_on "NOT NULL"
+    TEXT category "NOT NULL"
+    TEXT description
+    INTEGER amount "NOT NULL"
+    INTEGER recorded_by FK
+    TEXT created_at "NOT NULL"
+    TEXT paid_to
+    TEXT payment_mode
+    TEXT reference
+  }
+  financial_reports {
+    INTEGER id PK
+    TEXT title "NOT NULL"
+    TEXT period_from "NOT NULL"
+    TEXT period_to "NOT NULL"
+    TEXT summary "NOT NULL"
+    TEXT notes
+    INTEGER published_by FK
+    TEXT published_at "NOT NULL"
+  }
+  payment_submissions {
+    INTEGER id PK
+    INTEGER due_id FK "NOT NULL"
+    INTEGER user_id FK "NOT NULL"
+    INTEGER amount "NOT NULL"
+    TEXT paid_on "NOT NULL"
+    TEXT reference "NOT NULL"
+    TEXT status "NOT NULL"
+    TEXT submitted_at "NOT NULL"
+    INTEGER reviewed_by FK
+    TEXT reviewed_at
+    TEXT review_note
+    INTEGER payment_id FK
+    TEXT notify_status
+  }
+  payments {
+    INTEGER id PK
+    INTEGER due_id FK "NOT NULL"
+    INTEGER amount "NOT NULL"
+    TEXT paid_on "NOT NULL"
+    TEXT mode "NOT NULL"
+    TEXT reference
+    INTEGER recorded_by FK
+    TEXT created_at "NOT NULL"
+  }
+  reminders {
+    INTEGER id PK
+    TEXT kind "NOT NULL"
+    INTEGER user_id FK
+    TEXT message "NOT NULL"
+    INTEGER sent_by FK
+    TEXT sent_at "NOT NULL"
+  }
+  sessions {
+    TEXT token PK
+    INTEGER user_id FK "NOT NULL"
+    INTEGER expires_at "NOT NULL"
+  }
+  settings {
+    TEXT key PK
+    TEXT value "NOT NULL"
+  }
+  users {
+    INTEGER id PK
+    TEXT username "NOT NULL"
+    TEXT password_hash "NOT NULL"
+    TEXT full_name "NOT NULL"
+    TEXT role "NOT NULL"
+    TEXT flat_no
+    TEXT phone
+    TEXT email
+    INTEGER active "NOT NULL"
+    TEXT created_at "NOT NULL"
+    TEXT payment_plan "NOT NULL"
+  }
+  users ||--o{ dues : "user_id"
+  users |o--o{ expenses : "recorded_by"
+  users |o--o{ financial_reports : "published_by"
+  payments |o--o{ payment_submissions : "payment_id"
+  users |o--o{ payment_submissions : "reviewed_by"
+  users ||--o{ payment_submissions : "user_id"
+  dues ||--o{ payment_submissions : "due_id"
+  users |o--o{ payments : "recorded_by"
+  dues ||--o{ payments : "due_id"
+  users |o--o{ reminders : "sent_by"
+  users |o--o{ reminders : "user_id"
+  users ||--o{ sessions : "user_id"

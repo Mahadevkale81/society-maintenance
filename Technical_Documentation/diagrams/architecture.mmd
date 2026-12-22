@@ -1,0 +1,34 @@
+flowchart LR
+  subgraph PC["Single computer (the application runs only here)"]
+    direction LR
+    subgraph BR["Web browser"]
+      UI["Single-page web app<br/>public/index.html<br/>public/app.js · public/styles.css"]
+    end
+    subgraph NODE["One Node.js process · server.js · 127.0.0.1:3000"]
+      direction TB
+      HTTP["HTTP server, router, role checks<br/>static files + JSON API (32 routes)<br/>src/app.js"]
+      AUTH["Passwords (scrypt) + sessions<br/>src/auth.js"]
+      FIN["Bills, defaulters, financial health<br/>src/finance.js"]
+      REC["PDF receipt builder<br/>src/receipt.js"]
+      MAIL["SMTP email client<br/>src/mailer.js"]
+      SCH["Automatic reminders<br/>hourly timer · src/scheduler.js"]
+      DBM["Schema, migrations, settings<br/>src/db.js · src/util.js"]
+    end
+    DB[("SQLite database file<br/>data/society.db<br/>(node:sqlite)")]
+  end
+  SMTP["Email server, e.g. Gmail<br/>(optional, configured in Site Settings)"]
+  SEC["Secretary / Chairman<br/>mailbox"]
+
+  UI -- "HTTP: pages + JSON /api/*<br/>session cookie 'sid'" --> HTTP
+  HTTP --> AUTH
+  HTTP --> FIN
+  HTTP --> REC
+  HTTP -- "payment submitted" --> MAIL
+  SCH --> FIN
+  AUTH --> DBM
+  FIN --> DBM
+  HTTP --> DBM
+  SCH --> DBM
+  DBM --> DB
+  MAIL -- "SMTP (SSL / STARTTLS)" --> SMTP
+  SMTP --> SEC

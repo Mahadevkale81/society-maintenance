@@ -1,0 +1,16 @@
+{
+  "name": "society-maintenance-workspace",
+  "version": "1.0.0",
+  "description": "Runs the Backend scripts from the project root (frontend files are served by the backend)",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "npm --prefix Backend run start",
+    "seed": "npm --prefix Backend run seed",
+    "test": "npm --prefix Backend run test",
+    "test:ui": "npm --prefix Backend run test:ui",
+    "test:report": "npm --prefix Backend run test:report"
+  }
+}

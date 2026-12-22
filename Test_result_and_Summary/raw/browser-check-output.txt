@@ -1,0 +1,85 @@
+PASS  UI-AUTH-01  Wrong password shows "Invalid username or password"
+PASS  UI-AUTH-02  Login page opens the forgot password form
+PASS  UI-AUTH-03  Forgot password explains when outgoing email is not configured
+PASS  UI-BILL-01  Member: "My Maintenance" page opens without errors
+PASS  UI-AUTH-04  Signed-in users can open the password change form
+PASS  UI-AUTH-05  Password change form rejects mismatched confirmation
+PASS  UI-AUTH-06  Password change succeeds and keeps the current session active
+PASS  UI-AUTH-07  Password change restores the original test login
+PASS  UI-BILL-02  Member dashboard shows total pending Rs 7,500
+PASS  UI-BILL-03  Member dashboard shows the payment option (Monthly)
+PASS  UI-FIN-01  Member dashboard shows the latest report published by the Chairman
+PASS  UI-FIN-02  Member menu has "Financial Reports"
+PASS  UI-FIN-03  Member received a notice for each published report
+PASS  UI-RCT-01  Member "My Receipts" lists receipts
+PASS  UI-RCT-02  "Download PDF" link downloads a PDF file
+PASS  UI-RCT-03  UPI receipt PDF shows "UPI transaction number" and the number
+PASS  UI-RCT-04  Cheque receipt PDF shows "Cheque number" and the 6-digit number
+PASS  UI-ONL-01  Pay dialog shows the society bank account and IFSC
+PASS  UI-ONL-02  Member submits a net banking transfer with its UTR
+PASS  UI-ONL-03  Bill shows "Payment verification in progress"
+PASS  UI-RCT-05  Before verification, the online payment says "Receipt available after verification" (no download yet)
+PASS  UI-REM-01  Member: "Notices & Reminders" page opens without errors
+PASS  UI-AUTO-01  Automatic reminder is shown in the member's Notices
+PASS  UI-FIN-04  Member: "Financial Reports" page opens without errors
+PASS  UI-AUTH-08  Member menu has only 3 items (no committee or admin pages)
+PASS  UI-FIN-05  Secretary: "Financial Health" page opens without errors
+PASS  UI-ONL-04  Menu shows 2 payments waiting for verification
+PASS  UI-ONL-05  Secretary: "Payment Verification" page opens without errors
+PASS  UI-ONL-06  Secretary confirms the transfer; message gives the receipt number
+PASS  UI-ONL-07  Secretary rejects a transfer with a reason
+PASS  UI-ONL-08  Waiting count disappears when nothing is left to verify
+PASS  UI-ONL-09  "Reviewed" list has the receipt download for the confirmed transfer
+PASS  UI-RCT-06  Receipt for the verified transfer shows "UTR number" and UIUTR0000001
+PASS  UI-FIN-06  Secretary: "Financial Health" page opens without errors
+PASS  UI-FIN-07  Financial Health shows the verified payment first in "Latest payments & receipts"
+PASS  UI-FIN-08  Publishing a report confirms that all residents were notified
+PASS  UI-BILL-04  Secretary: "Dues & Payments" page opens without errors
+PASS  UI-BILL-05  Record payment: choosing Cheque asks for a required "Cheque number"
+PASS  UI-BILL-06  Record payment: for Cash the number is optional
+PASS  UI-BILL-07  Secretary records a cheque payment with its number
+PASS  UI-BILL-08  Recent payments shows the cheque number 700001
+PASS  UI-RCT-07  Receipt for the recorded cheque payment shows "Cheque number 700001"
+PASS  UI-BILL-09  Filtering bills by "Overdue" shows only overdue bills
+PASS  UI-EXP-01  Secretary: "Expenses" page opens without errors
+PASS  UI-EXP-02  Choosing Cash asks for the "Cash memo number"
+PASS  UI-EXP-03  Cash expense saved with cash memo number CM/UI/001
+PASS  UI-EXP-04  Security salary saved as Bank Transfer with UTR
+PASS  UI-EXP-05  Expense list shows the cash memo number and UTR
+PASS  UI-EXP-06  Cash entries are marked "Original with Secretary"
+PASS  UI-REM-02  Secretary: "Defaulters & Reminders" page opens without errors
+PASS  UI-REM-03  One-to-one reminder sent to a defaulter
+PASS  UI-REM-04  Group reminder sent to all 12 residents
+PASS  UI-REM-05  Secretary: "Reminder Log" page opens without errors
+PASS  UI-AUTO-02  Reminder Log lists automatic reminders as "Automatic"
+PASS  UI-FIN-09  Secretary: "Financial Reports" page opens without errors
+PASS  UI-AUTH-09  Secretary menu has no admin pages
+PASS  UI-BILL-10  Secretary: "My Maintenance" page opens without errors
+PASS  UI-BILL-11  Secretary sees own flat B-201 under My Maintenance
+PASS  UI-FIN-10  Chairman: "Financial Health" page opens without errors
+PASS  UI-FIN-11  Chairman sees the payment the Secretary verified, without reloading data by hand
+PASS  UI-FIN-12  Financial Health has 3 labelled sections (period, money in/out, as of today)
+PASS  UI-BILL-12  Chairman: "My Maintenance" page opens without errors
+PASS  UI-BILL-13  Chairman sees 6 bills for own flat A-201
+PASS  UI-FIN-13  Chairman: "Financial Reports" page opens without errors
+PASS  UI-BILL-14  Member: "My Maintenance" page opens without errors
+PASS  UI-ONL-10  Member sees the confirmed transfer as "Paid"
+PASS  UI-RCT-08  After verification, "My Online Payments" has a "Download PDF" link for the receipt
+PASS  UI-RCT-09  Member downloads the online payment receipt: PDF with "UTR number" UIUTR0000001
+PASS  UI-RCT-10  The same receipt number also appears in "My Receipts"
+PASS  UI-REM-06  Member: "Notices & Reminders" page opens without errors
+PASS  UI-REM-07  Member sees both personal and group notices
+PASS  UI-USR-01  Admin: "Users" page opens without errors
+PASS  UI-USR-02  Admin adds a member
+PASS  UI-USR-03  New member is saved with the 6-monthly payment option
+PASS  UI-USR-04  Admin deactivates the member
+PASS  UI-SET-01  Admin: "Site Settings" page opens without errors
+PASS  UI-SET-02  Settings page has bank account and email sections
+PASS  UI-SET-03  Test email without email setup gives a clear message
+PASS  UI-SET-04  Admin saves settings
+PASS  UI-AUTH-10  Admin menu has no finance pages
+PASS  UI-BILL-15  Member (phone): "My Maintenance" page opens without errors
+PASS  UI-GEN-01  Pages fit a 400px phone screen (no sideways scrolling)
+PASS  UI-GEN-02  No JavaScript errors in the browser during all checks
+
+83 passed, 0 failed (browser: msedge.exe)
